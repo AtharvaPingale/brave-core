@@ -1744,7 +1744,10 @@
     Show Wayback Machine prompt on 404 pages
   </message>
   <message name="IDS_SETTINGS_BRAVE_WAYBACK_MACHINE_AUTO_CHECK" desc="The label for the toggle that allows automatically checking the 'wayback machine' for an archived version of a missing page">
-    Automatically load saved versions from Wayback Machine on 404 pages
+    Automatically load saved versions from Wayback Machine on missing pages
+  </message>
+  <message name="IDS_SETTINGS_BRAVE_WAYBACK_MACHINE_AUTO_CHECK_SUB_LABEL" desc="The sub-label describing that automatic Wayback Machine checks send missing page URLs to the Internet Archive">
+    Sends the URL of missing pages to the Internet Archive (archive.org) to check for a saved copy. Brave is not responsible for content on archive.org.
   </message>
 
   <!-- Settings / System -->
