@@ -1,11 +1,11 @@
 diff --git a/components/infobars/core/infobar_delegate.h b/components/infobars/core/infobar_delegate.h
-index e932f20ff035edf1fdd51bf40f0c1070c6022774..5b1065ef15d2ea1d752177e9d90a9c61d3ae2f27 100644
+index 1a789bb90e8f5b3fd6e8b4b72ea1a438e3936b54..ee3f7dfd353bc28e7bac50b61c73785c11911763 100644
 --- a/components/infobars/core/infobar_delegate.h
 +++ b/components/infobars/core/infobar_delegate.h
-@@ -219,6 +219,19 @@ class InfoBarDelegate {
-     PASSWORD_SAVED_INFOBAR_DELEGATE_IOS = 139,
+@@ -220,6 +220,19 @@ class InfoBarDelegate {
      CONTEXTUAL_CUE_INFOBAR_DELEGATE_IOS = 140,
      NON_MODAL_SIGNIN_PROMO_INFOBAR_DELEGATE_IOS = 141,
+     DEFAULT_BROWSER_NON_MODAL_PROMO_INFOBAR_DELEGATE_IOS = 142,
 +    BRAVE_CONFIRM_P3A_INFOBAR_DELEGATE = 500,
 +    // WAYBACK_MACHINE_INFOBAR_DELEGATE = 502
 +    // SYNC_V2_MIGRATE_INFOBAR_DELEGATE = 503
