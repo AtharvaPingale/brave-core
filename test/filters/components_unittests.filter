@@ -340,6 +340,7 @@
 
 # #prerender2-disabled
 # Brave ships blink::features::kPrerender2 disabled.
+-All/AdsPageLoadMetricsObserverPrerenderTest.*
 -ContentAutofillDriverTest_Prerender.BadMessageIfPrerendering
 -ContentAutofillDriverTest_Prerender.ObserveFieldVisibilityDisconnectsIfInactive
 -ContentPasswordManagerDriverFactoryPageActivationTest.PrerenderedPageActivationDoesNotResetDriver
@@ -363,7 +364,7 @@
 
 # #email-verification-disabled
 # This test fails because we disable kEmailVerificationProtocol feature.
--EmailVerifierDelegateTestBase.VerificationTriggeredByDefault
+-EmailVerifierDelegateTestBase.ThirdPartyOriginTrialEnabled
 
 # #no-client-data-header
 # These tests fail because we override VariationsIdsProvider's method
@@ -398,12 +399,15 @@
 # to return an empty list, so GetOrderedAccountsForDisplay(), which orders the
 # cookie jar's accounts, returns none.
 -AccountPreviewOrderedAccountsTest.*
+-CrossDeviceTabsServiceImplTest.GetSnapshotWebPromoHandlesNullOptionalDependencies
+-CrossDeviceTabsServiceImplTest.GetSnapshotWebPromoSelectsFirstCookieOrPreferredAccount
 
 # #soda-brave-only-locales
 # These tests pin how upstream resolves "fr-CA", which has no SODA language
 # config upstream. We add fr-CA and other on-device speech locales with their
 # own language codes, so it resolves to its own code, not none or fr-FR (see
 # chromium_src/components/soda/constants.cc).
+-SodaAvailabilityStatusTest.SubtagMatchingAndRegionalVariants
 -SodaLanguageResolutionTest.GetLanguageCode
 -SodaLanguageResolutionTest.MatchingLanguageSubtag
 

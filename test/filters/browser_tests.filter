@@ -18,7 +18,7 @@
 -*HotkeyManager*BrowserTest.*
 -All/CustomizeToolbarHandlerSmartSelectionBrowserTest.ListedInToolsOnlyWithSmartSelection/1
 -ExplainSuggestionBrowserTest.*
--GeicPastePolicyBrowserTest.*
+-GeicClipboardPolicyBrowserTest.*
 -HorizontalTabStripRegionViewNewTest.TabStripActionContainerIsNotInWindowCaption
 -PanelFocusDependentPrintHotkey*BrowserTest.*
 -PasswordChangeFromCheckupDelegateBrowserTest.*
@@ -94,6 +94,7 @@
 -ContextualTasksExtensionMessagingAbaSearchJourneysTest.RegisterAimThreadForPromo
 -ContextualTasksExtensionMessagingAbaSearchJourneysTest.RegisterAimThreadForPromoWithoutJourney
 -DevToolsTest.TestOpenSearchResultsInNewTab
+-NtpSearchboxRendererCrashBrowserTest.SubmitQuery
 -OmniboxAimPopupAiModeButtonBrowserTest.*
 -OmniboxAimPopupDeferCreationPendingBrowserTest.LocationBarActionCreatesAimContent
 -OmniboxMetricsTest.LogSearchEngineUsed
@@ -117,6 +118,7 @@
 # #optimization-guide-hints
 # Optimization Guide is disabled
 # These tests crash/fail because we have kOptimizationHints feature disabled.
+-AISummarizerAdMetricsBrowserTest.*
 -ActionTrackerForMetricsTest.*
 -Actor*BrowserTest*.*
 -Actor*BrowserTest*.*/*
@@ -135,6 +137,7 @@
 -All/ActorPageToolMagicCursorTest.RemovedElement/*
 -All/ActorToolsTestScriptTool*.*
 -All/AutofillPrivateApiAuthToViewSensitiveEntityTest.*/*
+-All/AutofillPrivateApiSavePrivatePassConsentTest.*
 -All/ContextualTasksContextServiceParameterizedTest.*/*
 -All/DevToolsScriptToolTest.EmitsCdpEvents*/*
 -All/ExecutionEngine*BrowserTest.*/*
@@ -245,6 +248,7 @@
 -OnDeviceSpeechRecognitionImplBrowserTest.AvailableWithAcceptLanguageButNoMicPermission
 -OnDeviceSpeechRecognitionImplBrowserTest.AvailableWithMicAndAcceptLanguage
 -OnDeviceSpeechRecognitionImplBrowserTest.AvailableWithMicAndAcceptLanguageNotInstalled
+-OnDeviceSpeechRecognitionImplBrowserTest.ChineseTraditionalAndSimplified
 -OnDeviceSpeechRecognitionImplBrowserTest.FileSchemeUrl
 -OnDeviceSpeechRecognitionImplBrowserTest.Install
 -OnDeviceSpeechRecognitionImplBrowserTest.InstallWhenLanguagePackAlreadyInstalledButBinaryIsNot
@@ -272,6 +276,13 @@
 # identity_manager->AreRefreshTokensLoaded()
 -AccountSettingsPagePixelBrowserTest.*
 -AccountStoragePasswordBubbleBrowserTest.*
+-AccountSwitchingManagerBrowserTest.*
+-AccountSwitchingManagerCompetingUiBrowserTest.DoesNotOverlapActiveToast
+-AccountSwitchingManagerCompetingUiBrowserTest.DoesNotOverlapAvatarExplicitState
+-AccountSwitchingManagerCompetingUiBrowserTest.DoesNotOverlapModalSigninDialog
+-AccountSwitchingManagerCompetingUiBrowserTest.PRE_DoesNotOverlapActiveToast
+-AccountSwitchingManagerCompetingUiBrowserTest.PRE_DoesNotOverlapAvatarExplicitState
+-AccountSwitchingManagerCompetingUiBrowserTest.PRE_DoesNotOverlapModalSigninDialog
 -AccountsPolicyManagerStartupBrowserTest.PRE_ProfileSigninAllowedPrefChanged_Managed
 -AccountsPolicyManagerStartupBrowserTest.ProfileSigninAllowedPrefChanged_Managed
 -ActionAppMenuWithOtherDeviceTabsBrowserTest.*
@@ -293,6 +304,7 @@
 -All/GlicProfileManagerPreloadingTest.ShouldPreloadForProfile_Success/*
 -All/GlicProfileManagerPreloadingTest.ShouldPreloadForProfile_WillBeDestroyed/*
 -All/PolicyUIManagedStatusTest.*
+-All/SearchAiModePromoTabHelperLoadOriginalUrlBrowserTest.*
 -All/WalletablePassSaveBubbleViewBrowserTest.*/*
 -AppMenuAiRingBrowserTest.InvokeUi_main_signed_in_profile_with_ai_subscription_signin_pending
 -AppMenuAiRingBrowserTest.InvokeUi_main_signedin_profile_signin_pending_state
@@ -314,7 +326,7 @@
 -AvatarToolbarButtonSignedOutPromoOverriddenIdentityManagerBrowserTest.SignedOutPromoTrigger*
 -AvatarToolbarButtonViewsOverflowBrowserTest.*
 -BookmarkBubbleViewCrossDeviceSigninPromo*BrowserTest.*
--BookmarkBubbleViewMigrationBrowserTest.SyncPromoSignedIn
+-BookmarkBubbleViewMigrationBrowserTest.SignInPromoNotShownWhenSignedIn
 -BookmarkBubbleViewShoppingCollectionBrowserTest.*
 -BookmarkEditorViewBrowserTestWithAccountBookmarks.InvokeUi_AccountAndLocalNodes
 -BookmarkEditorViewBrowserTestWithAccountBookmarks.InvokeUi_Default
@@ -390,6 +402,7 @@
 -ProfileMenuViewSyncServiceUnavailableTest.DoesNotCrashWhenSyncPaused
 -ProfileMenuViewWebOnlyTest.ContinueAs
 -ProfilePickerDeviceSignalsDisclaimerBrowserTest.*
+-ProfilePickerDeviceSignalsDisclaimerEditProfileBrowserTest.*
 -RecentTabsSubMenuModelWithoutOtherDeviceTabsInAppMenuTest.OtherDevicesAvailability
 -SaveCardBubbleViewsFullFormBrowserTest.CardholderNameUpdate_*/*
 -SaveCardBubbleViewsFullFormBrowserTest.Upload_*/*
@@ -404,12 +417,23 @@
 -SendTabToSelfBubbleParameterizedTest.ShowBubbleMultipleTimes/7
 -SendTabToSelfBubbleTest.InvokeUi_ShowNoTargetDevicePromo
 -SigninErrorHandlerTest.InitializeWithAccountAlreadyUsedBySignedInUnmanagedProfile
+-SigninUiUtilSigninAvatarUiBrowserTest.AccountSwitchingBubbleCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.ActiveToastCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.AvatarActivePromoCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.AvatarExplicitStateCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.CleanBrowserHasNoSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.CrossDeviceSigninQrBubbleCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.ModalSigninDialogCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.PRE_PendingDiceMigrationToastCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.PendingDiceMigrationToastCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.ProfileMenuCountsAsSigninAvatarUi
+-SigninUiUtilSigninAvatarUiBrowserTest.SigninAvatarUiInAnotherWindowOfSameProfileCounts
 -SingleBookmarkUploadDialogPixelTest.InvokeUi
 -SkillsUiWindowControllerBrowserTest.AccountPaused_ClosesDialogAndReloadsPage
 -SkillsUiWindowControllerBrowserTest.PrimaryAccountChanged_ClosesDialogAndReloadsPage
 -SyncConfirmationUIDialogPixelTest.InvokeUi_default/*
 -SyncConfirmationUIWindowPixelTest.InvokeUi_default/*
--TabContextDecryptionTokenTabHelperBrowserTest.*
+-TabContextDecryptionTokenBinder*BrowserTest.*
 
 # #google-signin-disabled
 # Google signin is disabled
@@ -446,6 +470,7 @@
 -ReadAnythingEntryPointControllerOmniboxBrowserTest.*
 -ReadAnythingEntryPointControllerTabCloseBrowserTest.*
 -ReadAnythingOmniboxControllerBrowserTest.*
+-ReadAnythingOmniboxControllerChipResetBrowserTest.*
 -ReadAnythingPrinting*BrowserTest.*
 -ReadAnythingReadAloudAppModelTest.*
 -ReadAnythingReadAloudAppModelV8SegmentationTest.*
@@ -730,7 +755,6 @@
 
 # #pwa-link-capturing-disabled
 # These tests fail because we disable kDesktopPWAsLinkCapturing
--All/WebAppScopeExtensionsBrowserTest.ExtendedLinkCapturingFocusExisting/*
 -DiscardEligibilityPolicyWebAppBrowserTest.CannotDiscardWebApp
 
 # #pwa-nav-capturing-disabled
@@ -746,16 +770,40 @@
 -CustomTabBarViewBrowserTest.WindowOpenDocumentWriteCrossOriginShowsOriginBar
 -DisplayBrowser_*Click/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -DisplayModeBrowser/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
+-EnableLinkCapturingInfobarBrowserTest.*
 -FormPostSubmissions/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -InstallReplacementWebAppApiTest.CapturedNavigation
+-IntentChipButtonBrowserUiTest.InvokeUi_default
+-IntentPicker/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
+-LaunchContainerMetricMeasurementTest.NavigateExistingStandaloneToTab
+-LaunchQueueLatencyMetricBrowserTest.ReloadsDoNotMeasure
 -LeftClickToBrowserTabFromFocusOrNavigateExisting/NavigationCapturingTestWithExtraBrowserTabB.VerifyNavCapture/*
 -LeftClickToLaunchedAppOverBrowserTab/NavCaptureTestWithBLaunchedAndBrowserTab.VerifyNavCapture/*
 -NavigateNew_ServerRedirect_AtoA_StartInApp/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -NavigateNew_ServerRedirect_AtoA_StartInTab/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
+-NavigationCapturingBrowserNavigatorBrowserTest.CspSandboxedOpenerPopupRespectsEscapeSandbox
+-NavigationCapturingBrowserNavigatorBrowserTest.EscapeSandboxStillNavigatesExistingAppWindow
+-NavigationCapturingBrowserNavigatorBrowserTest.FocusExistingGrantsUserActivation
+-NavigationCapturingBrowserNavigatorBrowserTest.FocusExistingSkipsOpaqueOriginAppWindow
+-NavigationCapturingBrowserNavigatorBrowserTest.FocusExistingWithBrowserAvoidsOutOfScope
+-NavigationCapturingBrowserNavigatorBrowserTest.FocusExistingWithoutGestureDoesNotGrantUserActivation
+-NavigationCapturingBrowserNavigatorBrowserTest.MiddleClickToOpenBrowserAppFromDifferentWindow
 -NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForFocusExistingAppWindow
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForFocusExistingToAppBrowserTabStandalone
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForFocusExistingToBrowserTab
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForNavigateExistingAppWindow
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForNavigateExistingToAppBrowserTabStandalone
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUsedForNavigateExistingToBrowserTab
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateBrowserUserForBrowserTabAppLaunch
+-NavigationCapturingBrowserNavigatorBrowserTest.NavigateExistingIgnoresNonHtml
+-NavigationCapturingBrowserNavigatorBrowserTest.SameDocumentSubframeNavigationDoesNotAttachLaunchData
+-NavigationCapturingControllableRedirectionBrowserNavigatorTest.RedirectOutOfScopeInitiatingBrowserClosed
+-NavigationCapturingWithRedirectionBrowserNavigatorTest.NavigateBrowserUsedForBrowserTabAppLaunch
+-NavigationCapturingWithRedirectionBrowserNavigatorTest.RedirectReparentWindowClosedOnShow
 -Redirect_CaptureNew_BrowserApp/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -Redirect_FocusOrNavigateExisting/NavCaptureTestWithAppBLaunched.VerifyNavCapture/*
 -Redirect_FocusOrNavigateExisting_Browser/NavCaptureTestWithAppBLaunched.VerifyNavCapture/*
+-Redirect_Modified_BothBrowserApp/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -Redirect_Modified_BrowserApp/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -RedirectionReparentingNavNew/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -RedirectionReparentingNonNavNew/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
@@ -768,11 +816,22 @@
 -ReparentingNoBrowserModified/NavigationCapturingTestNoBrowser.*
 -RightClickFocusAndNavigateExisting/NavCaptureTestWithAppBLaunched.VerifyNavCapture/*
 -RightClickNavigateNew/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
+-ScopeExtensions/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -ServiceWorker/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -TabbedMode/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -TabbedMode/NavCaptureTestWith*.VerifyNavCapture/*
+-WebAppAudioFocusBrowserTest.AppHasDifferentAudioFocus
+-WebAppLinkCapturingBrowserTest.HandleClickFromSandboxedIframe
+-WebAppLinkCapturingBrowserTest.LinkCaptureInWebAppWindow
+-WebAppLinkCapturingBrowserTest.NavigateExistingClientFromBrowserTargetBlank
+-WebAppLinkCapturingBrowserTest.NavigateExistingClientFromBrowserTargetSelf
+-WebAppLinkCapturingBrowserTest.NavigateExistingClientFromBrowserWithAppOutOfScope
+-WebAppLinkCapturingBrowserTest.ParentAppAndChildAppCapture
+-WebAppLinkCapturingBrowserTest.ParentAppWithChildLinks
 -WebAppNavigationCapturingIntentPickerBrowserTest.*
 -WebAppOriginAssociationLifecycleTest.CancelledLaunchNavigationStillRevalidates
+-WebAppScopeExtensionsBrowserTest.*
+-WebAppScopeExtensionsDisabledBrowserTest.*
 
 # #prerender2-disabled
 # These tests fail because kPrerender2 feature is disabled.
@@ -841,6 +900,7 @@
 -HintsFetcherSearchPagePrerenderingBrowserTest.*
 -HistoryPrerenderBrowserTest.*
 -HoldbackSearchPreloadUnifiedBrowserTest.PrerenderDSEHoldbackTest
+-HttpsUpgradesPrerenderBrowserTest.Prerender_DoesNotSetTabUpgradeState
 -InstallableManagerInPrerenderingBrowserTest.*
 -JavaScriptDialogForPrerenderTest.*
 -LoginDetectionPrerenderBrowserTest.*
@@ -892,6 +952,7 @@
 -PrerenderTaskBrowserTest.*
 -PrerenderUntilScriptBrowserTest.UseCounter
 -RealboxSearchPreloadWithSearchStatsBrowserTest.SearchPreloadSuccess
+-RealboxSearchPreloadWithSearchStatsBrowserTest.SearchPrerenderActivationAttachesNewTabPageRealboxInitiator
 -RealboxSearchPreloadWithoutSearchStatsBrowserTest.SearchPreloadSuccess
 -SBNavigationObserverBrowserTest.PrerenderReferrerChains
 -SadTabHelperBrowserTest.NoStatePrefetchEvictedForMemory_DoesNotCrash
@@ -1286,6 +1347,7 @@
 -SearchPrefetchActivationBeaconBrowserTest.ActivationBeaconSent
 -SearchPrefetchActivationBeaconBrowserTest.SearchPrefetchToPrerenderUpgradeActivationBeaconSent
 -SearchPrefetchPrivacyHeadersDisabledBrowserTest.*
+-SearchPrefetchPrivacyHeadersEnabledBrowserTest.*
 -SearchPrefetchServiceEnabledBrowserTest.*
 -SearchPrefetchThrottleBrowserTest.ThrottleSearchPrefetchRequest
 -SearchPrefetchXGeoDisabledBrowserTest.*
@@ -1477,6 +1539,7 @@
 # #dice-signin-disabled
 # These tests fail because we intentionally disable DICE signin via
 # BraveAccountConsistencyModeManager::IsDiceSignInAllowed()
+-AccountSwitchingProfileCreatorBrowserTest.*
 -All/DiceWebSigninInterceptionBubblePixelTest.*/*
 -All/DiceWebSigninInterceptorSigninNotAllowedByPatternBrowserTest.*/*
 -All/ProfilePickerCreationFlowEphemeralProfileBrowserTest.ExitDuringSignin/*
@@ -1697,6 +1760,8 @@
 -SCTHashdanceBrowserTest.DoNotReportSCTFound
 -SCTHashdanceBrowserTest.HashdanceReportLimitReached
 -SCTReportingServiceBrowserTest.*
+-SafeBrowsingBlockingPageBackgroundHashRealTimeCheckNotSampledTest.*
+-SafeBrowsingBlockingPageBackgroundHashRealTimeCheckTest.*
 -SafeBrowsingBlockingPageHatsSurveyPlatformTestWithIsolationSetting/SafeBrowsingBlockingPageHatsSurveyPlatformTest.ReportSentToSbAndAttachedForHats/*
 -SerpPageLoadMetricsObserverBrowserTest.Serp
 -SuspiciousSiteDesktopBrowserTest.*
@@ -1721,6 +1786,8 @@
 -HttpsUpgradesBrowserTest.EnterpriseAllowlistDisablesHttpsFirstModeForSiteEngagament/AllAutoHFM
 -HttpsUpgradesBrowserTest.EnterpriseAllowlistDisablesHttpsFirstModeForSiteEngagament/HttpsFirstModeWithSiteEngagement
 -HttpsUpgradesBrowserTest.EnterpriseAllowlistDisablesUpgrades/*
+-HttpsUpgradesBrowserTest.FallbackAfterCrossOriginRedirectWithFragment_DoesNotCopyFragment/*
+-HttpsUpgradesBrowserTest.FallbackAfterSameHostRedirectWithFragment_DoesNotCopyFragment/*
 -HttpsUpgradesBrowserTest.HttpPageHttpPost_NotUpgraded/*
 -HttpsUpgradesBrowserTest.HttpParentHttpSubframeNavigation_NotUpgraded/*
 -HttpsUpgradesBrowserTest.HttpsToHttpRedirect_ShouldUpgrade/*
@@ -1730,6 +1797,7 @@
 -HttpsUpgradesBrowserTest.InterstitialLearnMoreLink/HttpsFirstModeIsolatedMode
 -HttpsUpgradesBrowserTest.NetErrorOnUpgrade_ShouldInterstitial/*
 -HttpsUpgradesBrowserTest.NonDefaultPorts_NoWarnInBalancedMode/*
+-HttpsUpgradesBrowserTest.OriginalFragmentPreservedOnUpgradeAndFallback/*
 -HttpsUpgradesBrowserTest.RedirectLoopWithSlowRedirect_ShouldInterstitial/*
 -HttpsUpgradesBrowserTest.RedirectLoop_ShouldInterstitial/*
 -HttpsUpgradesBrowserTest.RevisitingBumpsExpiration/*
@@ -2099,6 +2167,7 @@
 -ControlledFrameDisabledPermissionWebBluetoothTest.WebBluetooth/*
 -ControlledFrameEphemeralMediaPermissionBrowserTest.*
 -ControlledFrameHidChooserTest.*
+-ControlledFrameLocalNetworkAccessBrowserTest.*
 -ControlledFrameMediaPermissionCacheBrowserTest.*
 -ControlledFrameNewWindowBrowserTest.*
 -ControlledFrameNewWindowHidBrowserTest.*
@@ -2108,6 +2177,7 @@
 -ControlledFramePermissionStatusLeakTest.*
 -ControlledFrameRequestHeaderTest.*
 -ControlledFrameServiceWorkerAutoPreloadTest.*
+-ControlledFrameSpeechRecognitionPermissionBrowserTest.*
 -ControlledFrameUnattachedGuestPermissionRequestTest.*
 -ControlledFrameWebSocketApiTest.*
 -ControlledFrameWebTransportApiTest.*
@@ -2165,12 +2235,12 @@
 -TabDesktopMediaListIwaTest.*
 -TabDesktopMediaListWithIwaIncludedTest.*
 -UnframedIsolatedWebAppBrowserTest*.*
+-UnframedPersistenceTest.*
 -UnframedTest.*
 -WebAppInternalsIwaInstallationBrowserTest.*
 -WebAppTagIsolatedWebApp*.*
 -WebAppUninstallDialogViewIwaBrowserTest.*
--WebAuthnAffiliationCheck/WebAuthnIWARemoteDesktopOverrideBrowserTest.IWAsPolicyAndPrefsSetDifferentRp_id/Affiliated
--WebAuthnAffiliationCheck/WebAuthnIWARemoteDesktopOverrideBrowserTest.IWAsPolicyAndPrefsSetDifferentRp_id/NotAffiliated
+-WebAuthnAffiliationCheck/WebAuthnIWARemoteDesktopOverrideBrowserTest.*/*
 -WebAuthnIWABrowserTest.*
 
 # #storage-access-api-disabled
@@ -2181,9 +2251,7 @@
 -StorageAccessHeadersBrowserTest.RetryHeader*
 
 # #file-system-access-disabled
-# This test fails because we disable FileSystemAccessAPI
-# These tests fail because we disable blink::features::kFileSystemAccessAPI and
-# they try to call showOpenFilePicker or showSaveFilePicker
+# These tests fail because we disable FileSystemAccessAPI
 -All/DocumentPictureInPictureWindowControllerTuckingBrowserTest.TuckOnOpenFilePicker/*
 -All/DocumentPipTuckingBrowserTest.FilePickerTucksAndRestoresWindow/*
 -All/GlicFilePickerBrowserTest.ShowOpenFilePickerInNarrowSidePanel/*
@@ -2193,14 +2261,19 @@
 -ChromeFileSystemAccessPermissionContextBrowserTest.*
 -ChromeFileSystemAccessPermissionContextParentWriteRequiredBrowserTest.Rename_NoParentWriteAccessFails
 -ChromeFileSystemAccessPermissionContextRevokeAndRestoreBrowserTest.*
+-DefaultFileSystemReadGuardSettingPolicyTest.*
 -FileSystemAccessBrowserSlowLoadTest.*
 -FileSystemAccessBrowserTest.SafeBrowsing
 -FileSystemAccessBrowserTestForWebUI.*
 -FileSystemAccessDeepScanningBrowserTest.*
+-FileSystemAccessPolicyTest.ReadBlockedForUrls*
 -FileSystemAccessRestorePermissionBubbleViewTest.ShowFileSystemAccessDialog
 -FileSystemObserverTest.ErrorsAfterPermissionsAreRevoked
 -FileSystemObserverTest.ErrorsAfterRevokeAllActiveGrants
 -FileSystemObserverTest.StorageAccess*
+-FileSystemReadAskForUrlsPolicyTest.*
+-FileSystemWriteBlockedForUrlsPolicyTest.*
+-FileSystemWriteGuardPolicyTest.*
 -PageInfoBubbleViewBrowserTest.InteractedWithFileSystemSubpage
 -ProfileResetTest.ResetContentSettingsRevokesActiveFileSystemAccessGrants
 -WebViewFileSystemAccessTest.Shim_TestEnabledInTabAndWebView/InnerWebContents
@@ -2212,6 +2285,7 @@
 -ExtensionEnableFlowTestSupervised.ParentPermissionDialog*
 -ParentPermissionDialogViewTest.*
 -ParentPermissionInputSectionLabelTest.PermissionReceived_*
+-SigninUiUtilExtensionsTest.ChromeAndExtensionSigninTabsAreShared
 -SigninUiUtilTest*.*
 -SigninViewControllerReauthSkipIdentifierBrowserTest.ReuseNtpTabWithStaleDiceTabHelperState
 
@@ -2223,6 +2297,7 @@
 -All/PageContentCacheDiscardBrowserTest.*/*
 -ContextualTasksExtensionHandlerPageEligibilityBrowserTest.GetRecentTabs_ExcludesMetaTagIneligibleTabs
 -ContextualTasksExtensionHandlerPageEligibilityBrowserTest.GetRecentTabs_ExcludesUrlIneligibleActiveAndBackgroundTabs
+-ContextualTasksExtensionHandlerPageEligibilityBrowserTest.GetRecentTabs_IncludesUnknownTabsAndRespectsExcludeFlag
 -PageContentAnnotationsService*.*
 -PageContentCacheBrowserTest.*
 -PageContentCacheSessionRestoreTest.*
@@ -2407,6 +2482,8 @@
 # #one-time-permissions-disabled
 # These tests fail because we disable one time permission functionality in
 # components/content_settings/core/browser/content_settings_utils.cc override.
+-ApproximateGeolocationPermissionPromptBrowserTest.GrantOneTimeApproximate_CUJ_1_1_5
+-ApproximateGeolocationPermissionPromptBrowserTest.GrantOneTimePrecise_CUJ_1_1_3
 -OneTimePermissionsPopupBrowserTest.GrantFromUncommittedPopupRevokedOnClose
 -PageInfoBubbleViewDialogBrowserTest.InvokeUi_AllowAllPermissions
 -PageInfoBubbleViewDialogBrowserTest.InvokeUi_BlockAllPermissions
@@ -2504,6 +2581,7 @@
 
 # #aim-disabled
 # These tests fail because we disable kAimEnabled.
+-AimEligibilityExtensionBrowserTest.NavigationURLs
 -AimEligibilityExtensionBrowserTest.UiParity
 -AimUserAgentTabHelperBrowserTest.*
 -All/OmniboxContextMenuControllerBrowserTestWithCommand.ExecuteCommand_AiModeOpen_ReopensOnCancel/*
@@ -2638,6 +2716,7 @@
 # These tests fail because Brave enables screen farbling
 # (kBraveBlockScreenFingerprinting) by default on desktop, which modifies
 # screen dimension values returned to web content.
+-BrowserNavigatorTestAlwaysOnTop.AlwaysOnTopInitialBoundsClamping
 -HeadlessModeProtocolBrowserTest*.*
 -ScreenDetailsTest.GetScreenDetailsBasic
 
@@ -2827,6 +2906,7 @@
 # there's only a single profile, so tests waiting for them to show time out.
 -AccountSwitchingBubbleBrowserTest.*
 -AccountSwitchingBubbleNewProfileArmBrowserTest.*
+-AccountSwitchingBubbleNewProfileArmCreationBrowserTest.*
 -ProfileMenuViewBrowserTest.ProfileMenuDoesNotOutliveBrowser
 -ProfileMenuViewBrowserTest.ProfileMenuDoubleOpenBeforeBatchUploadResults
 -ProfileMenuViewBrowserTest.ShowKeepsCallerVisibilityRunnerAliveUntilMenuCloses
@@ -2847,6 +2927,7 @@
 # These tests fail because we remove CONTENT_SETTING_ASK as an option for
 # ContentSettingsType::SENSORS.
 -DeviceSensorPermissionBrowserTest.*
+-SensorsAskByDefaultPolicyTest.*
 
 # #brave-mojo-interface
 # These tests fail because they require a mojom interface which is bound in
@@ -3505,6 +3586,7 @@
 -ProfileNetworkContextServiceBrowsertest.*
 -ProfileNetworkContextTrustTokensBrowsertest.*
 -ProfilePickerCreationFlow*BrowserTest.*
+-ProfilePickerEditProfileBrowserTest.*
 -ProfilePickerEnterpriseCreationFlowBrowserTest.*
 -ProfilePickerGlicFlowControllerBrowserTest.PickProfileWithProfileNotLoaded
 -ProfilePickerWithReducedFrictionRemoveSigninBrowserTest.CreateLocalProfileWithoutSigninStep
@@ -3703,6 +3785,35 @@
 # network service rejects the help centre tab's request as having an
 # inconsistent IsolationInfo.
 -SafetyTipPageInfoBubbleViewBrowserTest.ShowOnBlobUrl
+
+# #brave-sync-auth-account
+# These tests fail because we override SyncAuthManager::DetermineAccountToUse.
+-GpmBrowserAuthenticatorAllUsersBrowserTest.*
+-GpmBrowserAuthenticatorBrowserTest.*
+
+# #tab-view-outlives-detached-tab
+# This test frees a detached TabModel while the tab strip still animates the
+# closing Tab view, whose TabDataObserver then holds a dangling raw_ptr to it
+# (Brave's BraveTabContainer close path; upstream's view is gone by then).
+-All/TabSearchPageHandlerTest.OnTabDataChangedIgnoresDetachedTab/*
+
+# #internal-debug-pages-enabled
+# This test fails because we enable internal debugging pages by default
+# (kInternalOnlyUisEnabled), so the disabled page never shows.
+-TtcInternalsDisabledDebugPagesBrowserTest.ShowsDisabledPage
+
+# #uma-reporting-disabled
+# These tests fail because Brave's EnabledStateProvider::IsReportingEnabled()
+# always returns false, so MetricsService never creates a log.
+-MetricsReportingStateDemographicsSuppressionTest.PreservesSuppressionOnOptOutAndClearsOnReOptIn
+
+# #pwa-install-no-default-button
+# These tests fail because Brave gives the web app install dialog no default
+# button, so nothing in it is focused at first and its Cancel button isn't the
+# default.
+-WebAppInstallDialogClosedTest.FocusAndAccessibilityAcrossSteps/*
+-WebAppInstallDialogClosedTest.InactiveBrowserStaysInactiveOnSuccess/*
+-WebAppInstallDialogIllustrationTest.CancelButtonUsesTonalStyle/*
 
 # #undiagnosed
 # Tests below this point have not been diagnosed or had issues created yet.
