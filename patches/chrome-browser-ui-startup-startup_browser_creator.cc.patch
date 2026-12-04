@@ -1,0 +1,41 @@
+diff --git a/chrome/browser/ui/startup/startup_browser_creator.cc b/chrome/browser/ui/startup/startup_browser_creator.cc
+index 3d036df0cafa4939bdaa8031154ffe78e7137376..493b5ca2d76b0ba6cb816deab2185bb6152119eb 100644
+--- a/chrome/browser/ui/startup/startup_browser_creator.cc
++++ b/chrome/browser/ui/startup/startup_browser_creator.cc
+@@ -751,6 +751,10 @@ bool StartupBrowserCreator::Start(const base::CommandLine& cmd_line,
+                                   const base::FilePath& cur_dir,
+                                   StartupProfileInfo profile_info,
+                                   const Profiles& last_opened_profiles) {
++  if (BraveMaybeShowStartupDialog(first_run_tabs_, cmd_line, cur_dir,
++                                  profile_info, last_opened_profiles)) {
++    return true;
++  }
+   TRACE_EVENT0("startup", "StartupBrowserCreator::Start");
+   return ProcessCmdLineImpl(cmd_line, cur_dir,
+                             chrome::startup::IsProcessStartup::kYes,
+@@ -799,7 +803,7 @@ void StartupBrowserCreator::LaunchBrowser(
+     }
+ #endif
+ 
+-    StartupBrowserCreatorImpl lwp(cur_dir, command_line, this, is_first_run);
++    BraveStartupBrowserCreatorImpl lwp(cur_dir, command_line, this, is_first_run);
+     lwp.Launch(profile,
+                in_synchronous_profile_launch_
+                    ? chrome::startup::IsProcessStartup::kYes
+@@ -1627,6 +1631,7 @@ void StartupBrowserCreator::ProcessCommandLineAlreadyRunning(
+     const base::CommandLine& command_line,
+     const base::FilePath& cur_dir,
+     const StartupProfilePathInfo& profile_path_info) {
++  if (BraveIsStartupDialogShowing()) return;
+   if (profile_path_info.mode == StartupProfileMode::kError) {
+     return;
+   }
+@@ -1657,7 +1662,7 @@ void StartupBrowserCreator::OpenStartupPages(
+   chrome::startup::IsFirstRun is_first_run =
+       first_run::IsChromeFirstRun() ? chrome::startup::IsFirstRun::kYes
+                                     : chrome::startup::IsFirstRun::kNo;
+-  StartupBrowserCreatorImpl startup_browser_creator_impl(
++  BraveStartupBrowserCreatorImpl startup_browser_creator_impl(
+       base::FilePath(), command_line, is_first_run);
+   SessionStartupPref session_startup_pref =
+       StartupBrowserCreator::GetSessionStartupPref(command_line,
