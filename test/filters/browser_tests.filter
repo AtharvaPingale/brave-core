@@ -766,7 +766,6 @@
 -CapturableToBrowserTabApp/NavCaptureParameterizedBrowserTest.*/*
 -CapturableToBrowserTabApp/NavCaptureTestWithAppBLaunched.VerifyNavCapture/*
 -ClientMode/WebAppNavigationCapturingAuxContentFocusBrowserTest.NoFocusForAuxContent/*
--ClientModeEnabledCaptured/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -CustomTabBarViewBrowserTest.WindowOpenDocumentWriteCrossOriginShowsOriginBar
 -DisplayBrowser_*Click/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
 -DisplayModeBrowser/NavCaptureParameterizedBrowserTest.VerifyNavCapture/*
@@ -2071,14 +2070,6 @@
 -PageInfoBubbleViewBrowserTestCookiesSubpage.LinkInDescriptionForCookiesSettings
 -PageInfoBubbleViewBrowserTestCookiesSubpage.ToggleForBlockingThirdPartyCookies
 -PageInfoBubbleViewCookiesSubpageBrowserTest.*
-
-# #sandbox-attestations-disabled
-# These tests fail because we disable the
-# privacy_sandbox::kEnforcePrivacySandboxAttestations feature
--PrivacySandboxAttestationPreInstallInteractionWithDownloadTest.BothPreinstalledAndDownloadedAttestationsAvailable
--PrivacySandboxAttestationsBrowserTest.*
--PrivacySandboxAttestationsBrowserTestBase.PreinstalledAttestationListPresent
--PrivacySandboxSettingsAttestPrivateAggregationInProtectedAudienceBrowserTest.*
 
 # #destroy-profile-on-close-off
 # These tests fail because we disable features::kDestroyProfileOnBrowserClose
