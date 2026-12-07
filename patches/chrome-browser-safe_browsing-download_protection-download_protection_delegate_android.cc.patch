@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/safe_browsing/download_protection/download_protection_delegate_android.cc b/chrome/browser/safe_browsing/download_protection/download_protection_delegate_android.cc
+index 52a8c0d204e4ebc0c88a4b8df1848f2a15ed6b41..a6ebb66c7f75a09e12335d15ab73bc70ea858cc9 100644
+--- a/chrome/browser/safe_browsing/download_protection/download_protection_delegate_android.cc
++++ b/chrome/browser/safe_browsing/download_protection/download_protection_delegate_android.cc
+@@ -67,6 +67,7 @@ GURL ConstructDownloadRequestUrl() {
+ 
+ // Determines whether Android download protection should be active.
+ bool IsAndroidDownloadProtectionEnabled(Profile* profile) {
++  if ((true)) return false;
+   if (!profile || !profile->GetPrefs()) {
+     return false;
+   }
