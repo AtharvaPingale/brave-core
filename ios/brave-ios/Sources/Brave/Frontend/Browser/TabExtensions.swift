@@ -13,9 +13,9 @@ import UIKit
 import Web
 
 extension TabState {
-  /// Falls back to the restored URL until the first commit, which never reflects a pending navigation.
-  var committedOrRestoredURL: URL? {
-    lastCommittedURL ?? data.browserData?.restoredURL
+  /// Falls back to the restore URL before the first commit, never to a pending navigation.
+  var shredSiteURL: URL? {
+    lastCommittedURL ?? restoreURL
   }
 
   var displayTitle: String {

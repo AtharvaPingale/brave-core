@@ -547,7 +547,7 @@ class QuickViewController: UIViewController {
     browsers.forEach { browser in
       browser.topToolbar.refreshShieldsStatus()
       browser.tabManager.allTabs.forEach {
-        if $0.lastCommittedURL?.baseDomain == currentDomain {
+        if $0.shredSiteURL?.baseDomain == currentDomain {
           $0.reload()
           $0.cosmeticFilteringTabHelper?.resetSelectorsCache()
         }

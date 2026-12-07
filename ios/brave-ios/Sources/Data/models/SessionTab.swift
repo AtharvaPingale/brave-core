@@ -202,7 +202,8 @@ extension SessionTab {
     }
   }
 
-  public static func update(tabId: UUID, interactionState: Data, title: String, url: URL) {
+  /// A `nil` `url` keeps the stored URL, e.g. for a tab that hasn't committed a navigation yet.
+  public static func update(tabId: UUID, interactionState: Data, title: String, url: URL?) {
     DataController.perform { context in
       guard let sessionTab = Self.from(tabId: tabId, in: context) else {
         Logger.module.error("Error: SessionTab.update missing managed object")
@@ -210,7 +211,9 @@ extension SessionTab {
       }
       sessionTab.interactionState = interactionState
       sessionTab.title = title
-      sessionTab.url = url
+      if let url {
+        sessionTab.url = url
+      }
       sessionTab.lastUpdated = .now
     }
   }
@@ -234,9 +237,10 @@ extension SessionTab {
     }
   }
 
+  /// A `nil` `url` keeps the stored URL, e.g. for a tab that hasn't committed a navigation yet.
   public static func updateAll(
     synchronously: Bool,
-    tabs: [(tabId: UUID, interactionState: Data, title: String, url: URL)]
+    tabs: [(tabId: UUID, interactionState: Data, title: String, url: URL?)]
   ) {
     DataController.perform(
       context: synchronously ? .existing(DataController.viewContext) : .new(inMemory: false)
@@ -248,7 +252,9 @@ extension SessionTab {
         }
         sessionTab.interactionState = tab.interactionState
         sessionTab.title = tab.title
-        sessionTab.url = tab.url
+        if let url = tab.url {
+          sessionTab.url = url
+        }
       }
       if synchronously {
         try? context.save()
