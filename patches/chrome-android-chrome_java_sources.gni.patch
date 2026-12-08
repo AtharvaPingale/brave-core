@@ -1,8 +1,8 @@
 diff --git a/chrome/android/chrome_java_sources.gni b/chrome/android/chrome_java_sources.gni
-index 2684eaa799319f93200c0d1b0e11eb821c9c6e16..8e74829b355e4bdfc18b0fc6eecc3d2da35f350f 100644
+index cf825be4bd8c9cf48dfac9eff527e7066a46fb4f..dc54ed7814b643da0641318065651e659ccd3440 100644
 --- a/chrome/android/chrome_java_sources.gni
 +++ b/chrome/android/chrome_java_sources.gni
-@@ -1361,3 +1361,5 @@ if (enable_screen_capture) {
+@@ -1364,3 +1364,5 @@ if (enable_screen_capture) {
      "java/src/org/chromium/chrome/browser/media/TabSharingUiManager.java",
    ]
  }

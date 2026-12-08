@@ -1,5 +1,5 @@
 diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
-index f0eecee89da555c87304b68614b89c4848eacbe4..fb6273f03b55368e972450c59d16a3dcbf7dcd49 100644
+index ad405dd984458f00512d50f4578518f42f038d16..bc448fc1db115c0be7cb7c60c741e04faebabb19 100644
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
 @@ -14,6 +14,7 @@
@@ -26,7 +26,7 @@ index f0eecee89da555c87304b68614b89c4848eacbe4..fb6273f03b55368e972450c59d16a3dc
  
    if (enable_guest_view) {
      public_deps += [ "//components/guest_view/browser:test_support" ]
-@@ -2739,6 +2742,7 @@ test("unit_tests") {
+@@ -2747,6 +2750,7 @@ test("unit_tests") {
      "//ui/strings:app_locale_settings_grit",
      "//ui/webui:unit_tests",
    ]
@@ -34,7 +34,7 @@ index f0eecee89da555c87304b68614b89c4848eacbe4..fb6273f03b55368e972450c59d16a3dc
  
    if (enable_devtools_frontend) {
      deps += [ "//chrome/browser/ui/webui/devtools:unit_tests" ]
-@@ -3710,6 +3714,7 @@ if (!is_android && !is_chromeos_device) {
+@@ -3720,6 +3724,7 @@ if (!is_android && !is_chromeos_device) {
      ldflags = []
  
      deps = [

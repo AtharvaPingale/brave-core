@@ -1,8 +1,8 @@
 diff --git a/content/public/browser/content_browser_client.h b/content/public/browser/content_browser_client.h
-index de8fddb6b78002366c0cb030b5d013e8cad9b984..e20db77148ca33d25c5cfe414500366d8326ba0d 100644
+index 9fedeb5bb0cf09d228dbee1590f8649edd1fdc06..cde58373b8cf4fe96457d7f3fc7d5840b40943ff 100644
 --- a/content/public/browser/content_browser_client.h
 +++ b/content/public/browser/content_browser_client.h
-@@ -3496,6 +3496,20 @@ class CONTENT_EXPORT ContentBrowserClient {
+@@ -3526,6 +3526,20 @@ class CONTENT_EXPORT ContentBrowserClient {
    // Returns true if `web_contents` is used for NoStatePrefetch and will not be
    // rendered.
    virtual bool IsNoStatePrefetch(WebContents* web_contents);

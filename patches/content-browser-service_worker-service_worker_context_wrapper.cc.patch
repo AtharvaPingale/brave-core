@@ -1,5 +1,5 @@
 diff --git a/content/browser/service_worker/service_worker_context_wrapper.cc b/content/browser/service_worker/service_worker_context_wrapper.cc
-index 6f44260b0ed2548f542cc12370aefcb4bc583ba5..4e32f45d70e4e23d6f1384c0389032b3206b6e5f 100644
+index 168893e1b72a8da13378f71afeabc47c591b6495..aba8b0e8dfe445e010da44258ca56332c8d95dd8 100644
 --- a/content/browser/service_worker/service_worker_context_wrapper.cc
 +++ b/content/browser/service_worker/service_worker_context_wrapper.cc
 @@ -2054,6 +2054,8 @@ ServiceWorkerContextWrapper::GetLoaderFactoryForBrowserInitiatedRequest(

@@ -1,5 +1,5 @@
 diff --git a/chrome/common/chrome_features.cc b/chrome/common/chrome_features.cc
-index 94d91a9b869eb7c2e101e34b18435ff485c8b204..8b41d1b2512c5def9e709079869a8dd9feb31d11 100644
+index bf9e0b965f22727ba4af19a27cddf8eba794b07a..a4401e4d25d85def49698100aa5aae6c4b3270f6 100644
 --- a/chrome/common/chrome_features.cc
 +++ b/chrome/common/chrome_features.cc
 @@ -186,13 +186,8 @@ BASE_FEATURE(kPreinstalledWebAppAlwaysMigrateForTesting,
@@ -27,7 +27,7 @@ index 94d91a9b869eb7c2e101e34b18435ff485c8b204..8b41d1b2512c5def9e709079869a8dd9
  
  // Removes the Window Controls Overlay toggle button from the PWA toolbar
  // and auto-enables WCO when the app developer specifies it in the manifest.
-@@ -382,7 +377,7 @@ const char kGlicActorUiDebounceTimerName[] = "glic-actor-ui-debounce-timer";
+@@ -380,7 +375,7 @@ const char kGlicActorUiDebounceTimerName[] = "glic-actor-ui-debounce-timer";
  
  // Controls whether the task icon in the actor ui is enabled.
  const base::FeatureParam<bool> kGlicActorUiTaskIcon{
@@ -36,7 +36,7 @@ index 94d91a9b869eb7c2e101e34b18435ff485c8b204..8b41d1b2512c5def9e709079869a8dd9
  // Controls whether the Actor Overlay in the actor ui is enabled.
  const base::FeatureParam<bool> kGlicActorUiOverlay{
      &kGlicActorUi, kGlicActorUiOverlayName, true};
-@@ -1227,7 +1222,7 @@ BASE_FEATURE(kHappinessTrackingSurveysForDesktopDefaultBrowser,
+@@ -1216,7 +1211,7 @@ BASE_FEATURE(kHappinessTrackingSurveysForDesktopDefaultBrowser,
  
  // Enables HTTPS-First Mode in a balanced configuration that doesn't warn on
  // HTTP when HTTPS can't be reasonably expected.
@@ -45,7 +45,7 @@ index 94d91a9b869eb7c2e101e34b18435ff485c8b204..8b41d1b2512c5def9e709079869a8dd9
  
  // Automatically enables HTTPS-First Mode in a balanced configuration when
  // possible.
-@@ -1284,7 +1279,7 @@ BASE_FEATURE(kIncomingCallNotifications,
+@@ -1273,7 +1268,7 @@ BASE_FEATURE(kIncomingCallNotifications,
  #endif  // BUILDFLAG(IS_WIN)
  
  // Experimental image replacement feature. b/482792874
@@ -54,7 +54,7 @@ index 94d91a9b869eb7c2e101e34b18435ff485c8b204..8b41d1b2512c5def9e709079869a8dd9
  BASE_FEATURE(kIndigoContextMenu, base::FEATURE_ENABLED_BY_DEFAULT);
  BASE_FEATURE(kIndigoContextualCueingV2, base::FEATURE_ENABLED_BY_DEFAULT);
  BASE_FEATURE(kIndigoWatermark, base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -1707,7 +1702,7 @@ BASE_FEATURE(kSafetyHubTrustSafetySentimentSurvey,
+@@ -1696,7 +1691,7 @@ BASE_FEATURE(kSafetyHubTrustSafetySentimentSurvey,
  // Safe Browsing Reporting to perform a k-anonymous query to see if Google knows
  // about an SCT seen in the wild. If it hasn't been seen, then it is considered
  // a security incident and uploaded to Google.

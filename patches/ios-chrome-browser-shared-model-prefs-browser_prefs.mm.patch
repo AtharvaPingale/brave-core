@@ -1,8 +1,8 @@
 diff --git a/ios/chrome/browser/shared/model/prefs/browser_prefs.mm b/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
-index 2fac81144043be7ae58eaecd98ba4b32a4484786..a3956e40aa17b059851c0582bf1d4f447440de6c 100644
+index cfaf44100dcff5783a9a831373430c13622ac870..6ebc83aa82ebf50011e74a38ab422362249080d6 100644
 --- a/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
 +++ b/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
-@@ -513,6 +513,7 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
+@@ -506,6 +506,7 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
  
    // Deprecated 11/2026.
    registry->RegisterUint64Pref(kPumaRcClientId, 0u);
@@ -10,7 +10,7 @@ index 2fac81144043be7ae58eaecd98ba4b32a4484786..a3956e40aa17b059851c0582bf1d4f44
  }
  
  void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
-@@ -957,6 +958,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
+@@ -951,6 +952,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
    registry->RegisterBooleanPref(kPrefsThemesSearchEnginesAccountStorageEnabled,
                                  false);
    registry->RegisterBooleanPref(kIosImageFetcherShouldClearCache, false);
@@ -18,7 +18,7 @@ index 2fac81144043be7ae58eaecd98ba4b32a4484786..a3956e40aa17b059851c0582bf1d4f44
  }
  
  // This method should be periodically pruned of year+ old migrations.
-@@ -994,6 +996,7 @@ void MigrateObsoleteLocalStatePrefs(PrefService* prefs) {
+@@ -984,6 +986,7 @@ void MigrateObsoleteLocalStatePrefs(PrefService* prefs) {
  
    // Added 11/2026.
    prefs->ClearPref(kPumaRcClientId);
@@ -26,7 +26,7 @@ index 2fac81144043be7ae58eaecd98ba4b32a4484786..a3956e40aa17b059851c0582bf1d4f44
  }
  
  // This method should be periodically pruned of year+ old migrations.
-@@ -1061,6 +1064,7 @@ void MigrateObsoleteProfilePrefs(PrefService* prefs) {
+@@ -1051,6 +1054,7 @@ void MigrateObsoleteProfilePrefs(PrefService* prefs) {
    // Added 11/2026.
    prefs->ClearPref(kPrefsThemesSearchEnginesAccountStorageEnabled);
    prefs->ClearPref(kIosImageFetcherShouldClearCache);

@@ -1,8 +1,8 @@
 diff --git a/ios/chrome/app/BUILD.gn b/ios/chrome/app/BUILD.gn
-index 62fdf24a17af7a6ed009bc7daa6bbec76bfcc0d1..1d5e74081c3d374566591bef5bec6f476a0a0b92 100644
+index 1c350f192b0db31cd8c9b16deda2886d733c3af8..2d40d813315c680d519e19b699cc19af8d69e5ad 100644
 --- a/ios/chrome/app/BUILD.gn
 +++ b/ios/chrome/app/BUILD.gn
-@@ -1047,8 +1047,7 @@ chrome_app("chrome") {
+@@ -1051,8 +1051,7 @@ chrome_app("chrome") {
    # (see https://crbug.com/1394553 for details of the build failure). This
    # is a stop-gap solution.
    if (target_environment == "catalyst" ||

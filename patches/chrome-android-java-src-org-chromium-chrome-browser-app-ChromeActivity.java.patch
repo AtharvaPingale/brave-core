@@ -1,8 +1,8 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-index 7a9579688ee496456444e2d60ca9a65a33552c1b..5203e2224825aaea1e73b0c1c164b8df97c2dd66 100644
+index 966e587784fb2abb659f515ffbf7841ae950e9bc..70c071602c89a1c8ba3ec800c9ddeb156290b75a 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-@@ -775,7 +775,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
+@@ -791,7 +791,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
              assert modalDialogManager != null;
              mInPictureInPictureModeSupplier.set(isInPictureInPictureMode());
              SnackbarManager snackbarManager =
@@ -11,7 +11,7 @@ index 7a9579688ee496456444e2d60ca9a65a33552c1b..5203e2224825aaea1e73b0c1c164b8df
                              this,
                              mBottomContainer,
                              windowAndroid,
-@@ -3828,6 +3828,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
+@@ -3892,6 +3892,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
       */
      public void onExitVr() {}
  

@@ -1,5 +1,5 @@
 diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
-index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7fd25c90b6 100644
+index 2ecfe16967a4d7337f8113722c99be06803018bd..f1f6e5b83fa86ea909f898309493910a16c17f4a 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
 @@ -138,10 +138,12 @@ if (_is_default_toolchain) {
@@ -15,7 +15,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
      sources += [
        "//chrome/android/java/res_app/layout/main.xml",
        "//chrome/android/java/res_app/layout/main_forked_with_secondary_ui_container.xml",
-@@ -232,6 +234,7 @@ if (_is_default_toolchain) {
+@@ -233,6 +235,7 @@ if (_is_default_toolchain) {
        "//third_party/androidx:androidx_gridlayout_gridlayout_java",
        "//third_party/androidx:androidx_preference_preference_java",
      ]
@@ -23,7 +23,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
  
      if (autofill_use_internal_android_resources) {
        deps += [ "//clank/components/autofill:java_resources" ]
-@@ -244,6 +247,7 @@ if (_is_default_toolchain) {
+@@ -245,6 +248,7 @@ if (_is_default_toolchain) {
      if (enable_extensions_core) {
        deps += [ "//chrome/browser/ui/android/extensions:java_resources" ]
      }
@@ -31,7 +31,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
    }
  
    android_resources("java_overlay_resources") {
-@@ -872,6 +876,7 @@ if (_is_default_toolchain) {
+@@ -877,6 +881,7 @@ if (_is_default_toolchain) {
        "//url/mojom:url_mojom_gurl_java",
        "//url/mojom:url_mojom_origin_java",
      ]
@@ -39,7 +39,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
  
      deps += feed_deps
  
-@@ -892,6 +897,7 @@ if (_is_default_toolchain) {
+@@ -897,6 +902,7 @@ if (_is_default_toolchain) {
        "//components/supervised_user/core/browser:supervised_user_utils_enum_javagen",
        "//components/touch_to_search/core/browser:quick_action_category_enum_javagen",
      ]
@@ -47,7 +47,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
  
      # From java_sources.gni.
      sources = chrome_java_sources
-@@ -1045,6 +1051,7 @@ if (_is_default_toolchain) {
+@@ -1043,6 +1049,7 @@ if (_is_default_toolchain) {
        "//components/segmentation_platform/internal:internal_java",
        "//components/visited_url_ranking/internal:internal_java",
      ]
@@ -95,7 +95,7 @@ index 06f572115ba1249a0e175b498f5933633584f0e3..33dd448e2537105b8a2a00e302e74a7f
  
      # More deps for DFMs.
      if (enable_chrome_android_internal) {
-@@ -2980,6 +2992,7 @@ if (_is_default_toolchain) {
+@@ -2979,6 +2991,7 @@ if (_is_default_toolchain) {
        "java/src/org/chromium/chrome/browser/webapps/WebappRegistry.java",
        "java/src/org/chromium/chrome/browser/xr/scenecore/XrModuleBridge.java",
      ]
