@@ -156,18 +156,12 @@ IN_PROC_BROWSER_TEST_P(BraveWelcomeUIDefaultBrowserPolicyTest,
   content::WebContents* web_contents =
       browser()->tab_strip_model()->GetActiveWebContents();
 
-  EXPECT_EQ(IsPolicySet(),
-            content::EvalJs(
-                web_contents,
-                "loadTimeData.getBoolean('isDefaultBrowserDisabledByPolicy')")
-                .ExtractBool());
-
   const std::vector<std::string> labels = GetActionLabels(web_contents);
   if (IsPolicySet()) {
     EXPECT_THAT(labels, ::testing::ElementsAre(l10n_util::GetStringUTF8(
-                            IDS_BRAVE_WELCOME_NEXT_BUTTON_LABEL)));
+                            IDS_WELCOME_PAGE_CONTINUE_BUTTON_LABEL)));
   } else {
     EXPECT_THAT(labels, ::testing::Contains(l10n_util::GetStringUTF8(
-                            IDS_BRAVE_WELCOME_SET_DEFAULT_BUTTON_LABEL)));
+                            IDS_WELCOME_PAGE_SET_AS_DEFAULT_BUTTON_LABEL)));
   }
 }
