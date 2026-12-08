@@ -6,11 +6,16 @@
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_dapp_utils.h"
 
 #include <algorithm>
+#include <string>
 
+#include "base/containers/span.h"
 #include "base/json/json_reader.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
+#include "base/values.h"
+#include "brave/components/brave_wallet/browser/blockchain_registry.h"
 #include "brave/components/brave_wallet/browser/keyring_service.h"
+#include "brave/components/brave_wallet/common/encoding_utils.h"
 #include "brave/components/brave_wallet/common/hex_utils.h"
 
 namespace brave_wallet {
@@ -26,6 +31,59 @@ constexpr std::string_view kMethodKey = "method";
 bool IsPolkadotDappAccount(const mojom::AccountIdPtr& account_id) {
   return account_id->keyring_id == mojom::KeyringId::kPolkadotMainnet ||
          account_id->keyring_id == mojom::KeyringId::kPolkadotImport;
+}
+
+// Determine if the given string maps to a restricted address.
+bool IsRestrictedHumanValue(const std::string& value) {
+  auto* registry = BlockchainRegistry::GetInstance();
+
+  // Do a rote lookup as some transactions contain ETH addresses.
+  if (registry->IsRestrictedAddress(value)) {
+    return true;
+  }
+
+  // A raw `[u8; 32]`, which is an account's public key.
+  if (auto bytes = PrefixedHexStringToBytes(value);
+      bytes && bytes->size() == kSs58PublicKeySize) {
+    return registry->IsRestrictedSubstratePublicKey(
+        base::span(*bytes).first<kSs58PublicKeySize>());
+  }
+
+  // An ss58 address, which the list may hold under a different prefix.
+  auto ss58_address = Ss58Address::Decode(value);
+  return ss58_address.has_value() &&
+         registry->IsRestrictedSubstratePublicKey(ss58_address->public_key);
+}
+
+bool HasRestrictedHumanValue(const base::Value& value) {
+  // Recursively probe the provided JSON value, taking all string-based values
+  // and running them through our restricted address checking. Recursion is safe
+  // because our JSON parsing routines cap depth at 200 so we can never exceed
+  // 200 stack frames.
+
+  if (const auto* str = value.GetIfString()) {
+    return IsRestrictedHumanValue(*str);
+  }
+
+  if (const auto* dict = value.GetIfDict()) {
+    for (const auto [key, val] : *dict) {
+      if (HasRestrictedHumanValue(val)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (const auto* list = value.GetIfList()) {
+    for (const auto& elem : *list) {
+      if (HasRestrictedHumanValue(elem)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  return false;
 }
 
 }  // namespace
@@ -96,6 +154,16 @@ bool PolkadotSignaturePayloadMatchesCall(
   // The transaction extensions always follow the Call, so it must be longer.
   return signature_payload.size() > call->size() &&
          std::ranges::equal(signature_payload.first(call->size()), *call);
+}
+
+bool PolkadotHumanCallIsRestricted(std::string_view as_human_json) {
+  auto as_human = base::JSONReader::Read(
+      as_human_json, base::JSONParserOptions::JSON_PARSE_RFC);
+  if (!as_human) {
+    return true;
+  }
+
+  return HasRestrictedHumanValue(*as_human);
 }
 
 std::string MakePolkadotSignerSignatureHex(

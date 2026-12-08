@@ -11,7 +11,6 @@
 #include <vector>
 
 #include "base/containers/span.h"
-#include "base/types/optional_ref.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom.h"
 #include "brave/components/brave_wallet/common/brave_wallet_constants.h"
 
@@ -44,6 +43,10 @@ mojom::PolkadotInjectedAccountPtr MakePolkadotInjectedAccount(
 bool PolkadotSignaturePayloadMatchesCall(
     base::span<const uint8_t> signature_payload,
     std::string_view payload_json);
+
+// Return whether or not the JSON returned from asHuman() contains a restricted
+// address.
+bool PolkadotHumanCallIsRestricted(std::string_view as_human_json);
 
 // A `SignerResult.signature`: the signature behind its `MultiSignature` variant
 // index, hex-encoded. polkadot-js hands what a signer returns straight to
