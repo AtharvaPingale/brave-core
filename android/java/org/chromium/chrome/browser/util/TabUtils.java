@@ -40,6 +40,7 @@ import org.chromium.chrome.browser.tabmodel.TabModelSelector;
 import org.chromium.chrome.browser.tasks.tab_management.BraveTabUiFeatureUtilities;
 import org.chromium.content_public.browser.LoadUrlParams;
 import org.chromium.ui.util.ColorUtils;
+import org.chromium.url.Origin;
 
 @NullMarked
 public class TabUtils {
@@ -112,7 +113,37 @@ public class TabUtils {
         }
     }
 
+    /**
+     * Like {@link #openUrlInNewTab}, but for a URL that comes from web content. See {@link
+     * #createUntrustedLinkParams}.
+     */
+    public static void openUntrustedUrlInNewTab(boolean isIncognito, String url) {
+        try {
+            BraveActivity braveActivity = BraveActivity.getBraveActivity();
+            braveActivity
+                    .getTabCreator(isIncognito)
+                    .createNewTab(
+                            createUntrustedLinkParams(url),
+                            TabLaunchType.FROM_CHROME_UI,
+                            /* parent= */ null);
+        } catch (BraveActivity.BraveActivityNotFoundException e) {
+            Log.e(TAG, "openUntrustedUrlInNewTab " + e);
+        }
+    }
+
     public static void openUrlInNewTabInBackground(boolean isIncognito, String url) {
+        openInNewTabInBackground(isIncognito, new LoadUrlParams(url));
+    }
+
+    /**
+     * Like {@link #openUrlInNewTabInBackground}, but for a URL that comes from web content. See
+     * {@link #createUntrustedLinkParams}.
+     */
+    public static void openUntrustedUrlInNewTabInBackground(boolean isIncognito, String url) {
+        openInNewTabInBackground(isIncognito, createUntrustedLinkParams(url));
+    }
+
+    private static void openInNewTabInBackground(boolean isIncognito, LoadUrlParams params) {
         try {
             BraveActivity braveActivity = BraveActivity.getBraveActivity();
 
@@ -122,7 +153,7 @@ public class TabUtils {
 
             if (selector != null && braveActivity.getActivityTab() != null) {
                 selector.openNewTab(
-                        new LoadUrlParams(url),
+                        params,
                         BraveTabUiFeatureUtilities.isBraveTabGroupsEnabled()
                                 ? TabLaunchType.FROM_LONGPRESS_BACKGROUND_IN_GROUP
                                 : TabLaunchType.FROM_LONGPRESS_BACKGROUND,
@@ -135,15 +166,39 @@ public class TabUtils {
     }
 
     public static void openUrlInSameTab(String url) {
+        openInSameTab(new LoadUrlParams(url));
+    }
+
+    /**
+     * Like {@link #openUrlInSameTab}, but for a URL that comes from web content. See {@link
+     * #createUntrustedLinkParams}.
+     */
+    public static void openUntrustedUrlInSameTab(String url) {
+        openInSameTab(createUntrustedLinkParams(url));
+    }
+
+    private static void openInSameTab(LoadUrlParams params) {
         try {
             BraveActivity braveActivity = BraveActivity.getBraveActivity();
             if (braveActivity.getActivityTab() != null) {
-                LoadUrlParams loadUrlParams = new LoadUrlParams(url);
-                braveActivity.getActivityTab().loadUrl(loadUrlParams);
+                braveActivity.getActivityTab().loadUrl(params);
             }
         } catch (BraveActivity.BraveActivityNotFoundException e) {
-            Log.e(TAG, "openUrlInSameTab " + e);
+            Log.e(TAG, "openInSameTab " + e);
         }
+    }
+
+    /**
+     * Returns params that open {@code url}, which comes from web content (e.g. a Brave News feed
+     * item), as a cross-site link rather than as if it was typed into the omnibox. Without an
+     * initiator the navigation would send SameSite=Strict cookies and {@code Sec-Fetch-Site: none},
+     * letting the content bypass the destination's CSRF protections. The navigation stays
+     * browser-initiated, so it keeps showing in the omnibox and doesn't launch apps.
+     */
+    private static LoadUrlParams createUntrustedLinkParams(String url) {
+        LoadUrlParams params = new LoadUrlParams(url);
+        params.setInitiatorOrigin(Origin.createOpaqueOrigin());
+        return params;
     }
 
     public static void reloadIgnoringCache() {

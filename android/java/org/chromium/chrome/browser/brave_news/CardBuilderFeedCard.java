@@ -461,7 +461,7 @@ public class CardBuilderFeedCard {
                             Integer.toString(
                                     BraveActivity.getBraveActivity().getActivityTab().getId()),
                             mPosition);
-            TabUtils.openUrlInSameTab(myUrl);
+            TabUtils.openUntrustedUrlInSameTab(myUrl);
         } catch (BraveActivity.BraveActivityNotFoundException e) {
             Log.e(TAG, "openUrlInSameTabAndSavePosition " + e);
         }
