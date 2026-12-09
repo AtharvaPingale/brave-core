@@ -60,6 +60,7 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
   `pnpm run build Debug --target_os=android --target_arch=x86 --target_android_output_format=apk --gn symbol_level:1 --ninja j:10` (with `JAVA_OPTS="-Xmx10G -Xms1G"`).
   Peak memory: about 20 GB RAM plus 11 GB swap with `-j 10`.
 - After a build, Android static analysis (lint and others) keeps running in the background. Wait for it with `python3 build/android/fast_local_dev_server.py --wait-for-idle` before starting another build.
+- **Always `export TMPDIR=~/brave-tv/tmp` before building.** `/tmp` is a 12 GB RAM tmpfs, and siso's logs filled it, killing the first `arm` build (2026-12-09).
 - Extra GN args: `--gn key:value`. Ninja options: `--ninja key:value`.
 
 ## Phase 0 check results
