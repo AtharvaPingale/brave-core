@@ -77,8 +77,8 @@ IN_PROC_BROWSER_TEST_F(BraveHorizontalTabStripRegionViewBrowserTest,
 
   // Check button and bubble state after trun on vertical tab.
   // Hidden when vertical tabs are active (combo is repurposed away).
-  browser()->GetProfile()->GetPrefs()->SetBoolean(
-      brave_tabs::kVerticalTabsEnabled, true);
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kVerticalTabsEnabled,
+                                                  true);
   RunScheduledLayouts();
   bubble_host = browser_view()->GetTabSearchBubbleHost();
   ASSERT_TRUE(bubble_host);

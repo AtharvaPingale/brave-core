@@ -255,8 +255,8 @@ class TreeTabDragControllerTest
 
   void SetUpOnMainThread() override {
     InProcessBrowserTest::SetUpOnMainThread();
-    browser()->GetProfile()->GetPrefs()->SetBoolean(
-        brave_tabs::kVerticalTabsEnabled, true);
+    browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kVerticalTabsEnabled,
+                                                    true);
     browser()->GetProfile()->GetPrefs()->SetBoolean(
         brave_tabs::kTreeTabsEnabled, true);
   }

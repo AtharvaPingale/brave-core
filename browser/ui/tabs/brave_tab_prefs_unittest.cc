@@ -61,10 +61,9 @@ TEST(BraveTabPrefsTest, AlwaysUseMiniAccentIconDefaultsToFalse) {
 TEST(BraveTabPrefsTest, MigrateBraveProfilePrefs_ForceUpstream_MovesVTabPref) {
   TestingPrefServiceSimple prefs;
   brave_tabs::RegisterBraveProfilePrefs(prefs.registry());
-  prefs.registry()->RegisterBooleanPref(brave_tabs::kVerticalTabsEnabled,
-                                        false);
   prefs.registry()->RegisterBooleanPref(prefs::kVerticalTabsEnabled, false);
-  prefs.SetBoolean(brave_tabs::kVerticalTabsEnabled, true);
+  prefs.registry()->RegisterBooleanPref(prefs::kVerticalTabsEnabled, false);
+  prefs.SetBoolean(prefs::kVerticalTabsEnabled, true);
 
   base::test::ScopedCommandLine cmd_line;
   cmd_line.GetProcessCommandLine()->AppendSwitchASCII(
@@ -74,9 +73,9 @@ TEST(BraveTabPrefsTest, MigrateBraveProfilePrefs_ForceUpstream_MovesVTabPref) {
   brave_tabs::MigrateBraveProfilePrefs(&prefs);
 
   EXPECT_TRUE(prefs.GetBoolean(prefs::kVerticalTabsEnabled));
-  EXPECT_FALSE(prefs.GetBoolean(brave_tabs::kVerticalTabsEnabled));
+  EXPECT_FALSE(prefs.GetBoolean(prefs::kVerticalTabsEnabled));
   EXPECT_TRUE(
-      prefs.FindPreference(brave_tabs::kVerticalTabsEnabled)->IsDefaultValue());
+      prefs.FindPreference(prefs::kVerticalTabsEnabled)->IsDefaultValue());
 }
 
 TEST(BraveTabPrefsTest,

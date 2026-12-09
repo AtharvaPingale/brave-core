@@ -265,7 +265,7 @@ IN_PROC_BROWSER_TEST_F(UpstreamTreeTabsBrowserTest,
   // Brave's own vertical tabs are off. Upstream's vertical tabs alone should
   // build the tree.
   EXPECT_FALSE(browser()->GetProfile()->GetPrefs()->GetBoolean(
-      brave_tabs::kVerticalTabsEnabled));
+      prefs::kVerticalTabsEnabled));
   EXPECT_TRUE(model().tree_model());
 
   browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kVerticalTabsEnabled,
@@ -276,11 +276,11 @@ IN_PROC_BROWSER_TEST_F(UpstreamTreeTabsBrowserTest,
   EXPECT_TRUE(model().tree_model());
 
   // Toggling Brave's vertical tabs pref while upstream's is on keeps the tree.
-  browser()->GetProfile()->GetPrefs()->SetBoolean(
-      brave_tabs::kVerticalTabsEnabled, true);
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kVerticalTabsEnabled,
+                                                  true);
   EXPECT_TRUE(model().tree_model());
-  browser()->GetProfile()->GetPrefs()->SetBoolean(
-      brave_tabs::kVerticalTabsEnabled, false);
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kVerticalTabsEnabled,
+                                                  false);
   EXPECT_TRUE(model().tree_model());
 }
 

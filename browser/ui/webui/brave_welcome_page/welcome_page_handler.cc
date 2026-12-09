@@ -100,7 +100,7 @@ WelcomePageHandler::WelcomePageHandler(
 
   pref_change_registrar_.Init(prefs);
   pref_change_registrar_.Add(
-      brave_tabs::kVerticalTabsEnabled,
+      prefs::kVerticalTabsEnabled,
       base::BindRepeating(&WelcomePageHandler::OnVerticalTabsEnabledChanged,
                           base::Unretained(this)));
 
@@ -145,14 +145,14 @@ void WelcomePageHandler::SetColorScheme(mojom::ColorScheme color_scheme,
 
 void WelcomePageHandler::GetVerticalTabsEnabled(
     GetVerticalTabsEnabledCallback callback) {
-  std::move(callback).Run(pref_change_registrar_.prefs()->GetBoolean(
-      brave_tabs::kVerticalTabsEnabled));
+  std::move(callback).Run(
+      pref_change_registrar_.prefs()->GetBoolean(prefs::kVerticalTabsEnabled));
 }
 
 void WelcomePageHandler::SetVerticalTabsEnabled(
     bool enabled,
     SetVerticalTabsEnabledCallback callback) {
-  pref_change_registrar_.prefs()->SetBoolean(brave_tabs::kVerticalTabsEnabled,
+  pref_change_registrar_.prefs()->SetBoolean(prefs::kVerticalTabsEnabled,
                                              enabled);
   std::move(callback).Run();
 }
