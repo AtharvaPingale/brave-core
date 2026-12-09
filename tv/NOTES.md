@@ -27,7 +27,9 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - AVD `TV_API30`: android-tv API 30, abilist `x86`.
 - AVD `GoogleTV_API34`: google-tv API 34, abilist `x86,armeabi-v7a,armeabi`.
 - Conclusion: one emulator out dir, `target_arch=x86`.
-- Headless start: `emulator.exe -avd <name> -no-window -no-audio -no-snapshot`.
+- Start with host GPU and GLES3: `emulator.exe -avd <name> -no-audio -no-snapshot -gpu host -feature GLESDynamicVersion`. Add `-no-window` for headless.
+- **Required.** With the default GPU mode, the emulators report GLES 2.0 (`ro.opengles.version=131072`). Chromium 158 needs GLES3, so the GPU process fails ("GLES3 is unsupported") and the browser aborts with `FATAL ... GPU process isn't usable`. With the flags above, they report GLES 3.1 on the host's RTX 5070 Ti.
+- Google TV (API 34) shows its own "Set up Google TV" system prompt over apps. Dismiss it with Down then Select (Cancel). Its `dumpsys` line is `topResumedActivity`, not `mResumedActivity`.
 
 ## Chromium checkout (init)
 
@@ -53,4 +55,14 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 
 ## Out dirs and APKs
 
-(none yet)
+- Package ID (Debug builds): `com.brave.browser_default`.
+- Debug `x86`: `src/out/android_Debug_x86`, APK `apks/BraveMonox86.apk` (738 MB). First full build took 1 h 44 min on 2026-12-09.
+  `pnpm run build Debug --target_os=android --target_arch=x86 --target_android_output_format=apk --gn symbol_level:1 --ninja j:10` (with `JAVA_OPTS="-Xmx10G -Xms1G"`).
+  Peak memory: about 20 GB RAM plus 11 GB swap with `-j 10`.
+- After a build, Android static analysis (lint and others) keeps running in the background. Wait for it with `python3 build/android/fast_local_dev_server.py --wait-for-idle` before starting another build.
+- Extra GN args: `--gn key:value`. Ninja options: `--ninja key:value`.
+
+## Phase 0 check results
+
+- 2026-12-09: the stock Debug `x86` build installs, launches and loads en.wikipedia.org on both `TV_API30` and `GoogleTV_API34`.
+- Brave's first-run screen (`WelcomeOnboardingActivity`) can't be operated with the D-pad (nothing takes focus). For now, scripts tap "Maybe later" at (275, 952) on 1080p. Phase 2 skips onboarding in TV mode.
