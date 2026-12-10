@@ -131,6 +131,19 @@ void BraveMainDelegate::AppendCommandLineOptions() {
   command_line->AppendSwitchASCII(switches::kLsoUrl, kDummyUrl);
 
   variations::AppendBraveCommandLineOptions(*command_line);
+
+#if BUILDFLAG(IS_ANDROID)
+  // TV fork: provision MediaDrm origin IDs on first protected playback, not
+  // with Google's server at every startup.
+  std::string disabled_features =
+      command_line->GetSwitchValueASCII(switches::kDisableFeatures);
+  if (!disabled_features.empty()) {
+    disabled_features += ",";
+  }
+  disabled_features += "MediaDrmPreprovisioningAtStartup";
+  command_line->AppendSwitchASCII(switches::kDisableFeatures,
+                                  disabled_features);
+#endif  // BUILDFLAG(IS_ANDROID)
 }
 
 std::optional<int> BraveMainDelegate::BasicStartupComplete() {
