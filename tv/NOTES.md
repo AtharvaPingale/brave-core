@@ -71,3 +71,8 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 
 - 2026-12-09: the stock Debug `x86` build installs, launches and loads en.wikipedia.org on both `TV_API30` and `GoogleTV_API34`.
 - Brave's first-run screen (`WelcomeOnboardingActivity`) can't be operated with the D-pad (nothing takes focus). For now, scripts tap "Maybe later" at (275, 952) on 1080p. Phase 2 skips onboarding in TV mode.
+
+## Decisions
+
+- 2026-12-09: no Fire TV available. The human chose to start Phase 1. Phase 0 stays open until the Fire TV check (adb setup, abilist, install, launch, load a page) passes.
+- 2026-12-09 service decisions: component updater **kept** (Shields filter lists), Safe Browsing proxy **kept**, default search engine **DuckDuckGo** (not Brave Search), search suggestions kept (they come from DuckDuckGo).
