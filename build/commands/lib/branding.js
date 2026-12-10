@@ -437,18 +437,16 @@ const update = () => {
       }
     }
 
-    let androidIconSet = ''
-    if (config.channel === 'development') {
-      androidIconSet = 'res_brave_default'
-    } else if (config.channel === '') {
-      androidIconSet = 'res_brave'
-    } else if (config.channel === 'beta') {
-      androidIconSet = 'res_brave_beta'
-    } else if (config.channel === 'dev') {
-      androidIconSet = 'res_brave_dev'
-    } else if (config.channel === 'nightly') {
-      androidIconSet = 'res_brave_nightly'
-    }
+    // TV fork: placeholder branding from tv/branding/android, for every
+    // channel (debug builds get the _default set).
+    const androidIconSet =
+      config.channel === 'development' ? 'res_tvfork_default' : 'res_tvfork'
+    const androidBrandingDir = path.join(
+      config.braveCoreDir,
+      'tv',
+      'branding',
+      'android',
+    )
 
     const androidResSource = path.join(
       config.braveCoreDir,
@@ -483,10 +481,7 @@ const update = () => {
       'res',
     )
     const androidIconSource = path.join(
-      braveAppDir,
-      'theme',
-      'brave',
-      'android',
+      androidBrandingDir,
       androidIconSet,
     )
     const androidIconDest = path.join(
@@ -497,10 +492,7 @@ const update = () => {
       'res_chromium',
     )
     const androidIconBaseSource = path.join(
-      braveAppDir,
-      'theme',
-      'brave',
-      'android',
+      androidBrandingDir,
       androidIconSet + '_base',
     )
     const androidIconBaseDest = path.join(

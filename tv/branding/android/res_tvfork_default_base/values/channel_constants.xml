@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder app name for the TV fork. Replace when the name is chosen. -->
+<resources>
+    <string name="app_name" translatable="false">TVFork - Debug</string>
+    <string name="bookmark_widget_title" translatable="false">TVFork bookmarks</string>
+    <string name="search_widget_title" translatable="false">TVFork search</string>
+    <string name="quick_action_search_widget_title" translatable="false">TVFork quick action search</string>
+</resources>
