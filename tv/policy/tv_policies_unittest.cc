@@ -4,7 +4,8 @@
 
 #include "brave/tv/policy/tv_policies.h"
 
-#include "base/containers/contains.h"
+#include <algorithm>
+
 #include "base/values.h"
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_types.h"
@@ -54,8 +55,8 @@ TEST(TvPoliciesTest, SyncDisabledIsAllowedAsExperimental) {
   const base::Value* list = map.GetValue(
       policy::key::kEnableExperimentalPolicies, base::Value::Type::LIST);
   ASSERT_TRUE(list);
-  EXPECT_TRUE(base::Contains(list->GetList(),
-                             base::Value(policy::key::kSyncDisabled)));
+  EXPECT_TRUE(std::ranges::contains(list->GetList(),
+                                    base::Value(policy::key::kSyncDisabled)));
 }
 
 TEST(TvPoliciesTest, PoliciesUseBraveSource) {

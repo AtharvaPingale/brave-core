@@ -93,6 +93,9 @@ class ViewCounterService : public KeyedService,
   FRIEND_TEST_ALL_PREFIXES(ViewCounterServiceTest, CanShowNewTabTakeover);
   FRIEND_TEST_ALL_PREFIXES(
       ViewCounterServiceTest,
+      CannotShowSponsoredContentIfRewardsIsDisabledByPolicy);
+  FRIEND_TEST_ALL_PREFIXES(
+      ViewCounterServiceTest,
       AllowNewTabTakeoverWithRichMediaIfJavaScriptContentSettingIsSetToAllowed);
   FRIEND_TEST_ALL_PREFIXES(
       ViewCounterServiceTest,

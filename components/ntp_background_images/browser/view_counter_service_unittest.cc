@@ -361,6 +361,15 @@ TEST_F(ViewCounterServiceTest, CannotShowSponsoredContentIfOptedOut) {
   EXPECT_FALSE(view_counter_service_->CanShowNewTabTakeover());
 }
 
+TEST_F(ViewCounterServiceTest,
+       CannotShowSponsoredContentIfRewardsIsDisabledByPolicy) {
+  SetNewTabTakeoverVisibility(true);
+  InstallNewTabTakeover(WallpaperType::kStaticNewTabTakeover);
+  prefs_.SetManagedPref(brave_rewards::prefs::kDisabledByPolicy,
+                        base::Value(true));
+  EXPECT_FALSE(view_counter_service_->CanShowNewTabTakeover());
+}
+
 TEST_F(ViewCounterServiceTest, CannotShowSponsoredContentIfUninitialized) {
   EXPECT_FALSE(view_counter_service_->CanShowNewTabTakeover());
 }

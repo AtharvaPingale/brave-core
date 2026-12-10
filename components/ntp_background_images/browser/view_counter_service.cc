@@ -25,6 +25,7 @@
 #include "brave/components/brave_ads/core/browser/service/ads_service.h"
 #include "brave/components/brave_ads/core/mojom/brave_ads.mojom.h"
 #include "brave/components/brave_rewards/core/pref_names.h"
+#include "brave/components/brave_rewards/core/rewards_util.h"
 #include "brave/components/ntp_background_images/browser/brave_ntp_custom_background_service.h"
 #include "brave/components/ntp_background_images/browser/ntp_background_images_data.h"
 #include "brave/components/ntp_background_images/browser/sponsored_content/new_tab_takeover/ntp_sponsored_content_data.h"
@@ -402,6 +403,12 @@ bool ViewCounterService::IsShowBackgroundImageOptedIn() const {
 
 bool ViewCounterService::CanShowNewTabTakeoverWallpaper() const {
 #if BUILDFLAG(ENABLE_BRAVE_ADS)
+  // TV fork: no sponsored images when Rewards is disabled by policy. Android
+  // settings already hide the toggle in that case.
+  if (!brave_rewards::IsSupported(
+          prefs_, brave_rewards::IsSupportedOptions::kSkipRegionCheck)) {
+    return false;
+  }
   return prefs_->GetBoolean(brave_ads::prefs::kSponsoredEnabled) &&
          is_supported_locale_;
 #else

@@ -93,7 +93,7 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Browser-level (local state): BraveP3AEnabled=false, BraveStatsPingEnabled=false, MetricsReportingEnabled=false, ChromeVariations=2.
 - Verified on the TV emulator (fresh data): `brave://policy` lists the 7 profile policies (source Brave, status OK). Browser-level ones aren't listed there on Android, because the page shows the profile's policy service. They do apply: onboarding skips the Web Discovery and analytics steps (`WelcomeOnboardingActivity` checks `isManagedPreference(P3A_ENABLED)`), and the toolbar's Rewards button is gone.
 - Brave's provider unit tests (`EmptyPolicyBundle`) now expect exactly the TV policies. New tests: `tv/policy/tv_policies_unittest.cc` (in `brave_components_unittests`). Not run yet: C++ unit tests need a test APK on a device.
-- Not covered by any policy: sponsored new-tab images, referral pings, update checks. These need separate changes.
+- Not covered by any policy: update checks. Needs a separate change. (Sponsored images and referrals: see below.)
 
 ## Phase 1: default search engine (2026-12-09)
 
@@ -109,3 +109,10 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Settings: `BraveMainPreferencesBase` removes the Sync row (and its settings-search entry) when `SyncService.isSyncDisabledByEnterprisePolicy()` is true or there is no SyncService (`--disable-sync`). This is Brave's own code, the same pattern as the Wallet/VPN/News policy checks, so it isn't in `tv-patches.md`.
 - Verified on the TV emulator: `brave://sync-internals` shows Transport State "Disabled", Disable Reasons "Enterprise policy, Not signed in". Settings has no Sync row.
 - Not verified on a stable-channel build (needs a Release build). Covered by the unit test `TvPoliciesTest.SyncDisabledIsAllowedAsExperimental`.
+
+## Phase 1: sponsored images and referrals (2026-12-09)
+
+- Referral pings (`BraveReferralsService`: promo init, finalization checks, Android conversion) all return early when `kStatsReportingEnabled` is false. The `BraveStatsPingEnabled=false` policy already sets that, so no change.
+- Sponsored new-tab images: the component is only registered after the ads service starts (never, since `CanStartBatAdsService` needs Rewards supported) or when the user turns the sponsored pref on (the Android toggle is already hidden when Rewards is disabled by policy). For defense in depth, `ViewCounterService::CanShowNewTabTakeoverWallpaper()` now returns false when Rewards isn't supported (policy or feature), so the component isn't registered and nothing is shown. Brave's own code; not in `tv-patches.md`. Unit test: `ViewCounterServiceTest.CannotShowSponsoredContentIfRewardsIsDisabledByPolicy`.
+- Unit tests compiled (single-file builds with `autoninja ... file.cc^`, needs `PYTHONPATH=brave/script` and `brave/vendor/depot_tools` on PATH) but not run: running C++ unit tests needs the test APK on a device.
+- Verified on the TV emulator: app starts, no "NTP Sponsored Images" registration in logcat, no crash.
