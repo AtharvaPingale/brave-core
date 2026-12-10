@@ -41,6 +41,13 @@ void AddProfilePolicies(policy::PolicyMap& map) {
   Set(map, policy::key::kBraveNewsDisabled, base::Value(true));
   Set(map, policy::key::kBraveTalkDisabled, base::Value(true));
   Set(map, policy::key::kBraveWebDiscoveryEnabled, base::Value(false));
+  Set(map, policy::key::kSyncDisabled, base::Value(true));
+  // SyncDisabled is "future_on" Android, so stable and beta channels drop it
+  // unless it is listed here.
+  base::ListValue experimental;
+  experimental.Append(policy::key::kSyncDisabled);
+  Set(map, policy::key::kEnableExperimentalPolicies,
+      base::Value(std::move(experimental)));
 }
 
 }  // namespace tv_policy

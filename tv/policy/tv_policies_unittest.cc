@@ -4,6 +4,7 @@
 
 #include "brave/tv/policy/tv_policies.h"
 
+#include "base/containers/contains.h"
 #include "base/values.h"
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_types.h"
@@ -34,7 +35,7 @@ TEST(TvPoliciesTest, ProfilePoliciesDisableServices) {
   for (const char* key :
        {policy::key::kBraveRewardsDisabled, policy::key::kBraveWalletDisabled,
         policy::key::kBraveVPNDisabled, policy::key::kBraveNewsDisabled,
-        policy::key::kBraveTalkDisabled}) {
+        policy::key::kBraveTalkDisabled, policy::key::kSyncDisabled}) {
     EXPECT_EQ(base::Value(true),
               *map.GetValue(key, base::Value::Type::BOOLEAN))
         << key;
@@ -45,6 +46,16 @@ TEST(TvPoliciesTest, ProfilePoliciesDisableServices) {
               *map.GetValue(key, base::Value::Type::BOOLEAN))
         << key;
   }
+}
+
+TEST(TvPoliciesTest, SyncDisabledIsAllowedAsExperimental) {
+  policy::PolicyMap map;
+  AddProfilePolicies(map);
+  const base::Value* list = map.GetValue(
+      policy::key::kEnableExperimentalPolicies, base::Value::Type::LIST);
+  ASSERT_TRUE(list);
+  EXPECT_TRUE(base::Contains(list->GetList(),
+                             base::Value(policy::key::kSyncDisabled)));
 }
 
 TEST(TvPoliciesTest, PoliciesUseBraveSource) {

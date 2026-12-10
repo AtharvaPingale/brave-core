@@ -93,7 +93,7 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Browser-level (local state): BraveP3AEnabled=false, BraveStatsPingEnabled=false, MetricsReportingEnabled=false, ChromeVariations=2.
 - Verified on the TV emulator (fresh data): `brave://policy` lists the 7 profile policies (source Brave, status OK). Browser-level ones aren't listed there on Android, because the page shows the profile's policy service. They do apply: onboarding skips the Web Discovery and analytics steps (`WelcomeOnboardingActivity` checks `isManagedPreference(P3A_ENABLED)`), and the toolbar's Rewards button is gone.
 - Brave's provider unit tests (`EmptyPolicyBundle`) now expect exactly the TV policies. New tests: `tv/policy/tv_policies_unittest.cc` (in `brave_components_unittests`). Not run yet: C++ unit tests need a test APK on a device.
-- Not covered by any policy: Sync (Chromium's `SyncDisabled` isn't supported on Android), sponsored new-tab images, referral pings, update checks. These need separate changes.
+- Not covered by any policy: sponsored new-tab images, referral pings, update checks. These need separate changes.
 
 ## Phase 1: default search engine (2026-12-09)
 
@@ -102,3 +102,10 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Verified on the TV emulator (fresh data): an address-bar search goes to `duckduckgo.com/?q=...&t=brave`.
 - `t=brave` (Brave's DuckDuckGo partner code) removed at the human's request: `t=brave`, `t=bravened` and `t=braveed` dropped from the DuckDuckGo URLs in `components/search_engines/brave_prepopulated_engines.cc`, and `kBraveCurrentDataVersion` bumped 35 -> 36 so existing profiles pick up the new URLs. Verified on the TV emulator: a search goes to `duckduckgo.com/?q=tenfoot+test&ia=web`.
 - Brave tests that assume Brave Search as default: `brave_template_url_prepopulate_data_unittest.cc` (updated). Not yet checked: `browser/search_engines/search_engine_provider_service_browsertest.cc` (desktop browser tests).
+
+## Phase 1: Sync off (2026-12-09)
+
+- Profile policy `SyncDisabled=true` in `tv/policy/tv_policies.cc`. Chromium lists it as `future_on: android`, so `ConfigurationPolicyHandlerList` drops it on stable and beta channels unless it's named in `EnableExperimentalPolicies`; the fixed policies set that too. Debug builds (development channel) allow future policies anyway.
+- Settings: `BraveMainPreferencesBase` removes the Sync row (and its settings-search entry) when `SyncService.isSyncDisabledByEnterprisePolicy()` is true or there is no SyncService (`--disable-sync`). This is Brave's own code, the same pattern as the Wallet/VPN/News policy checks, so it isn't in `tv-patches.md`.
+- Verified on the TV emulator: `brave://sync-internals` shows Transport State "Disabled", Disable Reasons "Enterprise policy, Not signed in". Settings has no Sync row.
+- Not verified on a stable-channel build (needs a Release build). Covered by the unit test `TvPoliciesTest.SyncDisabledIsAllowedAsExperimental`.

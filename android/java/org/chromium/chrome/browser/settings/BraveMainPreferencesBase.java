@@ -49,6 +49,7 @@ import org.chromium.chrome.browser.profiles.ProfileManager;
 import org.chromium.chrome.browser.rate.BraveRateDialogFragment;
 import org.chromium.chrome.browser.search_engines.TemplateUrlServiceFactory;
 import org.chromium.chrome.browser.settings.search.ChromeBaseSearchIndexProvider;
+import org.chromium.chrome.browser.sync.SyncServiceFactory;
 import org.chromium.chrome.browser.tasks.tab_management.BraveTabUiFeatureUtilities;
 import org.chromium.chrome.browser.toolbar.bottom.BottomToolbarConfiguration;
 import org.chromium.chrome.browser.vpn.BraveVpnPolicy;
@@ -65,6 +66,7 @@ import org.chromium.components.browser_ui.settings.search.SettingsIndexData;
 import org.chromium.components.browser_ui.site_settings.BraveSiteSettingsPreferencesBase;
 import org.chromium.components.browser_ui.site_settings.SiteSettings;
 import org.chromium.components.policy.PolicyService;
+import org.chromium.components.sync.SyncService;
 import org.chromium.ui.base.DeviceFormFactor;
 import org.chromium.ui.modaldialog.ModalDialogManager;
 
@@ -662,6 +664,18 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         }
     }
 
+    private static boolean isSyncDisabledByPolicy(Profile profile) {
+        SyncService syncService = SyncServiceFactory.getForProfile(profile);
+        return syncService == null || syncService.isSyncDisabledByEnterprisePolicy();
+    }
+
+    /** Removes the Sync row when sync is off by policy or by the --disable-sync switch. */
+    private void checkSyncPolicyAndUpdatePreference() {
+        if (isSyncDisabledByPolicy(getProfile())) {
+            removePreferenceIfPresent(PREF_SYNC);
+        }
+    }
+
     /** Checks if Brave Wallet is disabled by policy and removes the preference if so. */
     private void checkWalletPolicyAndUpdatePreference() {
         if (BraveWalletPolicy.isDisabledByPolicy(getProfile())) {
@@ -735,6 +749,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         checkNewsPolicyAndUpdatePreference();
         checkVpnPolicyAndUpdatePreference();
         checkWalletPolicyAndUpdatePreference();
+        checkSyncPolicyAndUpdatePreference();
     }
 
     /** Toggles visibility of every policy-controlled feature surface still on the screen. */
@@ -744,6 +759,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         setPreferenceVisibleIfPresent(PREF_BRAVE_VPN, visible);
         setPreferenceVisibleIfPresent(PREF_BRAVE_WALLET, visible);
         setPreferenceVisibleIfPresent(PREF_BRAVE_VPN_CALLOUT, visible);
+        setPreferenceVisibleIfPresent(PREF_SYNC, visible);
     }
 
     private void setPreferenceVisibleIfPresent(String key, boolean visible) {
@@ -862,6 +878,9 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
                     }
                     if (BraveVpnPolicy.isDisabledByPolicy(profile)) {
                         indexData.removeEntry(getUniqueId(PREF_BRAVE_VPN));
+                    }
+                    if (isSyncDisabledByPolicy(profile)) {
+                        indexData.removeEntry(getUniqueId(PREF_SYNC));
                     }
                     if (BraveWalletPolicy.isDisabledByPolicy(profile)) {
                         indexData.removeEntry(getUniqueId(PREF_BRAVE_WALLET));
