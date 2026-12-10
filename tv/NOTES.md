@@ -133,3 +133,12 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
   - `www.googleapis.com/certificateprovisioning/...`: Chromium's MediaDrm origin-ID pre-provisioning at startup (`media::kMediaDrmPreprovisioningAtStartup`). Google, not Brave. Human decision (2026-12-10): provision on first protected playback instead. `BraveMainDelegate::AppendCommandLineOptions()` (Android only) appends `MediaDrmPreprovisioningAtStartup` to `--disable-features`, keeping any existing value. Done in Brave code to avoid patching `media_switches.cc`. Re-checked: no `googleapis.com` request in a fresh-profile run of more than 5 minutes. Not verified: that DRM playback still provisions on demand.
 - Not seen: Safe Browsing proxy (no lookups were needed), P3A, stats, referrals, Rewards, News, Sync, variations.
 
+
+## Phase 1: phone check (2026-12-10)
+
+- Device: Samsung Galaxy S24 Ultra (SM-S928U1), Android 17, `arm64-v8a`. Installed `out/android_Debug_arm64/apks/BraveMonoarm64.apk` with `adb install --user 0` (the phone has a second user profile, and plain `pm list packages` fails without `--user 0`). It installs next to the user's own `com.brave.browser`.
+- Phone layout (bottom toolbar), no TV mode (expected before Phase 2).
+- Search from the address bar: `duckduckgo.com/?q=couchside+test&ia=web` (no `t=brave`).
+- Settings rows: Shields & privacy, Search engines, Homepage, Home screen widget, Privacy Report, Notifications, Site settings, Downloads, Brave Origin, Default browser, Tabs and tab groups, Media, Appearance, New Tab Page, Accessibility, Languages, Autofill and passwords, Rate Brave, Developer options, About Brave. No Sync, Rewards, Wallet, VPN, Leo or News.
+- Still visible: "Brave Origin" (Brave's paid subscription) and "Rate Brave" (Play Store link). Strings still say "Brave".
+- Name check: a search for "couchside" shows getcouchside.com, an existing IPTV player app for TVs.
