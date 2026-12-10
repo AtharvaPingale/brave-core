@@ -3,4 +3,5 @@ include_rules = [
   "+components/grit",
   "+components/policy",
   "+components/prefs",
+  "+brave/tv/policy",
 ]

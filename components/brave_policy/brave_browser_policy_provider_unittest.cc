@@ -4,6 +4,7 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 #include "brave/components/brave_policy/brave_browser_policy_provider.h"
+#include "brave/tv/policy/tv_policies.h"
 
 #include "base/test/task_environment.h"
 #include "components/policy/core/common/policy_bundle.h"
@@ -59,13 +60,13 @@ TEST_F(BraveBrowserPolicyProviderTest, EmptyPolicyBundle) {
   // Get the policy bundle
   const policy::PolicyBundle& bundle = provider_.policies();
 
-  // Currently the provider returns an empty bundle since no policies are
-  // implemented yet
+  // Without Brave Origin, the bundle holds only the TV fork's fixed policies.
   const policy::PolicyMap& chrome_policies = bundle.Get(
       policy::PolicyNamespace(policy::POLICY_DOMAIN_CHROME, std::string()));
 
-  EXPECT_TRUE(chrome_policies.empty())
-      << "Policy bundle should be empty as no policies are implemented yet";
+  policy::PolicyMap expected;
+  tv_policy::AddBrowserPolicies(expected);
+  EXPECT_TRUE(chrome_policies.Equals(expected));
 }
 
 TEST_F(BraveBrowserPolicyProviderTest, RefreshPolicies) {

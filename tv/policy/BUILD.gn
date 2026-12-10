@@ -1,0 +1,29 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Fixed policies of the TV fork: turn off Brave services (PLAN.md, Phase 1).
+static_library("policy") {
+  sources = [
+    "tv_policies.cc",
+    "tv_policies.h",
+  ]
+
+  deps = [
+    "//base",
+    "//components/policy:generated",
+    "//components/policy/core/common",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+  sources = [ "tv_policies_unittest.cc" ]
+  deps = [
+    ":policy",
+    "//base",
+    "//components/policy:generated",
+    "//components/policy/core/common",
+    "//testing/gtest",
+  ]
+}

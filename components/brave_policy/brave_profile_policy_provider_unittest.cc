@@ -8,6 +8,7 @@
 #include "base/test/task_environment.h"
 #include "brave/components/brave_origin/brave_origin_policy_manager.h"
 #include "brave/components/brave_origin/brave_origin_prefs.h"
+#include "brave/tv/policy/tv_policies.h"
 #include "components/policy/core/common/policy_bundle.h"
 #include "components/policy/core/common/policy_namespace.h"
 #include "components/policy/core/common/policy_types.h"
@@ -104,13 +105,13 @@ TEST_F(BraveProfilePolicyProviderTest, EmptyPolicyBundle) {
   // Get the policy bundle
   const policy::PolicyBundle& bundle = provider_.policies();
 
-  // Currently the provider returns an empty bundle since no policies are
-  // implemented yet
+  // Without Brave Origin, the bundle holds only the TV fork's fixed policies.
   const policy::PolicyMap& chrome_policies = bundle.Get(
       policy::PolicyNamespace(policy::POLICY_DOMAIN_CHROME, std::string()));
 
-  EXPECT_TRUE(chrome_policies.empty())
-      << "Policy bundle should be empty as no policies are implemented yet";
+  policy::PolicyMap expected;
+  tv_policy::AddProfilePolicies(expected);
+  EXPECT_TRUE(chrome_policies.Equals(expected));
 }
 
 TEST_F(BraveProfilePolicyProviderTest, RefreshPolicies) {

@@ -85,3 +85,12 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Merged manifest check (x86): every `android:authorities` value and custom permission uses `org.tvfork.browser_default`. The only remaining `com.brave` names are two Java class names (Playlist), which stay because Java packages aren't renamed.
 - Installs next to stock `com.brave.browser_default` on the TV emulator.
 - Still Brave-branded: the first-run screens (Brave logo, "Help Brave Search grow") use Brave's own onboarding art, not the branding sets. The Web Discovery screen is skipped when Web Discovery is managed by policy (`WelcomeOnboardingActivity`). User-facing strings: see `tv/docs/brave-strings.md` (1272 strings; `app/brave_strings.grd` has 640 of them).
+
+## Phase 1: services via policy (2026-12-09)
+
+- Mechanism: Brave's own policy providers (`components/brave_policy/brave_{browser,profile}_policy_provider.cc`) now always add the fixed list in `tv/policy/tv_policies.cc`. That's brave-core code, not a patch. The policies use `POLICY_SOURCE_BRAVE` like Brave Origin, which keeps Chromium's "managed by your organization" UI hidden. Brave's Android UI hides a feature when its pref is managed (for example `BraveRewardsPolicy.isDisabledByPolicy`).
+- Profile-level: BraveRewardsDisabled, BraveWalletDisabled, BraveVPNDisabled, BraveAIChatEnabled=false, BraveNewsDisabled, BraveTalkDisabled, BraveWebDiscoveryEnabled=false.
+- Browser-level (local state): BraveP3AEnabled=false, BraveStatsPingEnabled=false, MetricsReportingEnabled=false, ChromeVariations=2.
+- Verified on the TV emulator (fresh data): `brave://policy` lists the 7 profile policies (source Brave, status OK). Browser-level ones aren't listed there on Android, because the page shows the profile's policy service. They do apply: onboarding skips the Web Discovery and analytics steps (`WelcomeOnboardingActivity` checks `isManagedPreference(P3A_ENABLED)`), and the toolbar's Rewards button is gone.
+- Brave's provider unit tests (`EmptyPolicyBundle`) now expect exactly the TV policies. New tests: `tv/policy/tv_policies_unittest.cc` (in `brave_components_unittests`). Not run yet: C++ unit tests need a test APK on a device.
+- Not covered by any policy: Sync (Chromium's `SyncDisabled` isn't supported on Android), sponsored new-tab images, referral pings, update checks. These need separate changes.

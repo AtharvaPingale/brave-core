@@ -9,6 +9,7 @@
 
 #include "base/values.h"
 #include "brave/components/brave_origin/brave_origin_utils.h"
+#include "brave/tv/policy/tv_policies.h"
 #include "components/policy/core/common/policy_bundle.h"
 #include "components/policy/core/common/policy_map.h"
 #include "components/policy/core/common/policy_namespace.h"
@@ -63,6 +64,10 @@ policy::PolicyBundle BraveBrowserPolicyProvider::LoadPolicies() {
   if (brave_origin::IsBraveOriginPurchased()) {
     LoadBraveOriginPolicies(bundle);
   }
+
+  // TV fork: fixed policies that turn off Brave services.
+  tv_policy::AddBrowserPolicies(bundle.Get(
+      policy::PolicyNamespace(policy::POLICY_DOMAIN_CHROME, std::string())));
 
   return bundle;
 }

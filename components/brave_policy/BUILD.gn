@@ -17,6 +17,7 @@ static_library("brave_policy") {
     "//base",
     "//brave/components/brave_origin",
     "//brave/components/brave_policy/ad_block_only_mode",
+    "//brave/tv/policy",
     "//components/policy/core/browser",
     "//components/policy/core/common",
     "//components/prefs",
@@ -54,6 +55,7 @@ source_set("unit_tests") {
   deps = [
     ":brave_policy",
     ":policy_initialization_waiter",
+    "//brave/tv/policy",
     "//base",
     "//base/test:test_support",
     "//brave/components/brave_origin",
