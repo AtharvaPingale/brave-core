@@ -93,7 +93,9 @@ def main():
             px = round(108 * scale)
             save(Image.new('RGBA', (px, px), BG), base, f'mipmap-{dens}',
                  'layered_app_icon_background.png')
-            fg = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+            # Chromium's ic_launcher.xml draws this layer over a white
+            # background, so it must be opaque (full-bleed slate).
+            fg = Image.new('RGBA', (px, px), BG)
             safe = round(21 * scale)
             label(fg, (safe, safe, px - safe, px - safe), int(px * 0.26))
             save(fg, base, f'mipmap-{dens}', 'layered_app_icon.png')
