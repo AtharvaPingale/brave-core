@@ -224,8 +224,8 @@ export function getBuildArgs(config: Config) {
   }
 
   if (config.targetOS === 'android') {
-    // TV fork: placeholder application ID until the final name is chosen.
-    const tvforkAppId = 'org.tvfork.browser'
+    // TV fork: application ID of Tenfoot.
+    const tvforkAppId = 'org.tenfoot.browser'
     args.android_channel = config.channel
     if (!config.isReleaseBuild()) {
       args.android_channel = 'default'

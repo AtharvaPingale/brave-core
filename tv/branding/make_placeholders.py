@@ -20,8 +20,8 @@ DENSITIES = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
 LABEL = 'TV'
 
 CHANNELS = {
-    'res_tvfork_default': 'TVFork - Debug',
-    'res_tvfork': 'TVFork',
+    'res_tvfork_default': 'Tenfoot - Debug',
+    'res_tvfork': 'Tenfoot',
 }
 
 VECTOR = """<?xml version="1.0" encoding="utf-8"?>
@@ -39,7 +39,7 @@ VECTOR = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 CONSTANTS = """<?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder app name for the TV fork. Replace when the name is chosen. -->
+<!-- App name of the TV fork. -->
 <resources>
     <string name="app_name" translatable="false">{name}</string>
     <string name="bookmark_widget_title" translatable="false">{base} bookmarks</string>
@@ -106,7 +106,7 @@ def main():
         os.makedirs(os.path.join(OUT, base, 'values'), exist_ok=True)
         with open(os.path.join(OUT, base, 'values', 'channel_constants.xml'),
                   'w') as f:
-            f.write(CONSTANTS.format(name=name, base='TVFork'))
+            f.write(CONSTANTS.format(name=name, base='Tenfoot'))
 
 
 if __name__ == '__main__':

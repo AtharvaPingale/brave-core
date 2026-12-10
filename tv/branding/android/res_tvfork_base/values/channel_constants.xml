@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder app name for the TV fork. Replace when the name is chosen. -->
+<!-- App name of the TV fork. -->
 <resources>
-    <string name="app_name" translatable="false">TVFork</string>
-    <string name="bookmark_widget_title" translatable="false">TVFork bookmarks</string>
-    <string name="search_widget_title" translatable="false">TVFork search</string>
-    <string name="quick_action_search_widget_title" translatable="false">TVFork quick action search</string>
+    <string name="app_name" translatable="false">Tenfoot</string>
+    <string name="bookmark_widget_title" translatable="false">Tenfoot bookmarks</string>
+    <string name="search_widget_title" translatable="false">Tenfoot search</string>
+    <string name="quick_action_search_widget_title" translatable="false">Tenfoot quick action search</string>
 </resources>
