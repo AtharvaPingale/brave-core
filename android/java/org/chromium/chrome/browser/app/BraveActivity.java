@@ -354,6 +354,9 @@ public abstract class BraveActivity extends ChromeActivity
     private UsageMonitor mUsageMonitor;
     private NotificationPermissionController mNotificationPermissionController;
     private MiscAndroidMetricsConnectionErrorHandler mMiscAndroidMetricsConnectionErrorHandler;
+    // TV fork: no in-app updates (sideloaded app, no Play listing).
+    private static final boolean IN_APP_UPDATES_ENABLED = false;
+
     private AppUpdateManager mAppUpdateManager;
     private boolean mWalletBadgeVisible;
 
@@ -440,17 +443,19 @@ public abstract class BraveActivity extends ChromeActivity
 
         executeInitSafeBrowsing(0);
 
-        if (mAppUpdateManager == null) {
+        if (IN_APP_UPDATES_ENABLED && mAppUpdateManager == null) {
             mAppUpdateManager = AppUpdateManagerFactory.create(BraveActivity.this);
         }
-        mAppUpdateManager
-                .getAppUpdateInfo()
-                .addOnSuccessListener(
-                        appUpdateInfo -> {
-                            if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
-                                completeUpdateSnackbar();
-                            }
-                        });
+        if (mAppUpdateManager != null) {
+            mAppUpdateManager
+                    .getAppUpdateInfo()
+                    .addOnSuccessListener(
+                            appUpdateInfo -> {
+                                if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
+                                    completeUpdateSnackbar();
+                                }
+                            });
+        }
         // Executes Leo voice prompt if it was triggered from quick search app widget
         maybeExecuteLeoVoicePrompt();
 
@@ -1550,7 +1555,8 @@ public abstract class BraveActivity extends ChromeActivity
 
         if (System.currentTimeMillis()
                 > ChromeSharedPreferences.getInstance()
-                        .readLong(BravePreferenceKeys.BRAVE_IN_APP_UPDATE_TIMING, 0)) {
+                        .readLong(BravePreferenceKeys.BRAVE_IN_APP_UPDATE_TIMING, 0)
+                && IN_APP_UPDATES_ENABLED) {
             checkAppUpdate();
         }
 

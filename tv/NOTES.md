@@ -93,7 +93,7 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Browser-level (local state): BraveP3AEnabled=false, BraveStatsPingEnabled=false, MetricsReportingEnabled=false, ChromeVariations=2.
 - Verified on the TV emulator (fresh data): `brave://policy` lists the 7 profile policies (source Brave, status OK). Browser-level ones aren't listed there on Android, because the page shows the profile's policy service. They do apply: onboarding skips the Web Discovery and analytics steps (`WelcomeOnboardingActivity` checks `isManagedPreference(P3A_ENABLED)`), and the toolbar's Rewards button is gone.
 - Brave's provider unit tests (`EmptyPolicyBundle`) now expect exactly the TV policies. New tests: `tv/policy/tv_policies_unittest.cc` (in `brave_components_unittests`). Not run yet: C++ unit tests need a test APK on a device.
-- Not covered by any policy: update checks. Needs a separate change. (Sponsored images and referrals: see below.)
+- Not covered by any policy: update checks, sponsored images, referrals. See the sections below.
 
 ## Phase 1: default search engine (2026-12-09)
 
@@ -116,3 +116,10 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Sponsored new-tab images: the component is only registered after the ads service starts (never, since `CanStartBatAdsService` needs Rewards supported) or when the user turns the sponsored pref on (the Android toggle is already hidden when Rewards is disabled by policy). For defense in depth, `ViewCounterService::CanShowNewTabTakeoverWallpaper()` now returns false when Rewards isn't supported (policy or feature), so the component isn't registered and nothing is shown. Brave's own code; not in `tv-patches.md`. Unit test: `ViewCounterServiceTest.CannotShowSponsoredContentIfRewardsIsDisabledByPolicy`.
 - Unit tests compiled (single-file builds with `autoninja ... file.cc^`, needs `PYTHONPATH=brave/script` and `brave/vendor/depot_tools` on PATH) but not run: running C++ unit tests needs the test APK on a device.
 - Verified on the TV emulator: app starts, no "NTP Sponsored Images" registration in logcat, no crash.
+
+## Phase 1: update checks (2026-12-09)
+
+- Chromium's Omaha client (`chrome/browser/omaha/android`) never runs: `OmahaBase.run()` returns when there is no `RequestGenerator`, which only Google's Chrome builds provide through `ServiceLoader`. No change needed.
+- Brave's Play in-app update (`BraveActivity.checkAppUpdate()` and the `onResume` install-status check) is turned off with `IN_APP_UPDATES_ENABLED = false`. The app is sideloaded, so there are no auto-updates (PLAN: README must say how to get new versions). Brave's own code; not in `tv-patches.md`.
+- Component updater stays on (human decision): it's how Shields lists update.
+- Verified on the TV emulator: app starts, no Play Core app update calls in logcat.
