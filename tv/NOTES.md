@@ -123,3 +123,13 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Brave's Play in-app update (`BraveActivity.checkAppUpdate()` and the `onResume` install-status check) is turned off with `IN_APP_UPDATES_ENABLED = false`. The app is sideloaded, so there are no auto-updates (PLAN: README must say how to get new versions). Brave's own code; not in `tv-patches.md`.
 - Component updater stays on (human decision): it's how Shields lists update.
 - Verified on the TV emulator: app starts, no Play Core app update calls in logcat.
+
+## Phase 1: network check (2026-12-09)
+
+- Method: fresh profile (`pm clear`), debug command line `--log-net-log=/data/data/<pkg>/cache/netlog.json` (needs `am set-debug-app --persistent <pkg>`), through first run, open example.com and one search, then idle 5 minutes. Hosts are pulled from `URL_REQUEST_START_JOB` urls. Only Chromium's network stack is covered: Java code that opens its own connections isn't in the net log.
+- First run found `variations.brave.com/seed`. The `ChromeVariations=2` policy only stops field trials from being applied, not the fetch. Brave's `AppendBraveCommandLineOptions` (`components/variations/command_line_utils.cc`) adds `--variations-server-url`, which turns fetching on in non-Google builds. It now adds nothing unless `--variations-pr` is set. Brave's own code; not in `tv-patches.md`. Unit test updated.
+- Result after the change (x86 debug, TV emulator), hosts other than the visited pages:
+  - `go-updater.brave.com/extensions`: component updater (kept, human decision).
+  - `www.googleapis.com/certificateprovisioning/...`: Chromium's MediaDrm origin-ID pre-provisioning at startup (`media::kMediaDrmPreprovisioningAtStartup`). Google, not Brave. Left on; ask the human.
+- Not seen: Safe Browsing proxy (no lookups were needed), P3A, stats, referrals, Rewards, News, Sync, variations.
+

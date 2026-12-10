@@ -26,6 +26,13 @@ constexpr char kVariationsPrTestSeedUrlTemplate[] =
 }  // namespace
 
 void AppendBraveCommandLineOptions(base::CommandLine& command_line) {
+  // TV fork: no variations seed fetch. Without a server URL switch,
+  // VariationsService::IsFetchingEnabled() is false in non-Google builds.
+  // --variations-pr still works for testing.
+  if (!command_line.HasSwitch(switches::kVariationsPR)) {
+    return;
+  }
+
   std::string variations_server_url = BUILDFLAG(BRAVE_VARIATIONS_SERVER_URL);
 
   if (command_line.HasSwitch(switches::kVariationsPR)) {
