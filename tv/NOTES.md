@@ -149,3 +149,11 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Rate Brave: `RateUtils.shouldShowRateDialog()` always returns false, so the automatic prompt never shows. `BraveMainPreferencesBase` removes the "Rate Brave" row and its now-empty "Support" header. It was already left out of settings search.
 - Brave's own code; not in `tv-patches.md`.
 - Verified on the TV emulator and the phone (arm64): Settings has no Brave Origin or Rate Brave row.
+
+## Phase 1: strings and onboarding logo (2026-12-10, human: "complete all open items")
+
+- Strings: grit's `MessageNode.Translate` runs every message (English and `.xtb` translations, Android XML and `.pak`) through `tv/branding/rebrand_strings.py`. Product "Brave" becomes `APP_NAME` ("Couchside"), "Brave Shields"/"Brave shields" becomes "Shields". Kept: Brave's services (Search, Rewards, Sync, ...), company and legal names, "Brave servers/services", and "Brave" as the receiver of sent data ("sends ... to Brave"). The English before/after list is `tv/docs/brave-strings.md`. Recorded as `tv-patches.md` #2.
+- To rebuild strings after changing the rules: `touch src/tools/grit/grit.py` (changes no content; every grit action depends on it). Ninja doesn't see Brave's grit overrides.
+- Test: `python3 brave/tv/branding/rebrand_strings_test.py`.
+- Onboarding logo: `tv/branding/android/res_onboarding/drawable/tv_splash.xml` (animated, group `brave_logo`) and `tv_brand.xml`, added to `//brave/browser/first_run/android:java_resources`. `ic_brave_splash_animated.xml` points at `tv_splash`; `ic_brave_brand.xml` is a layer-list over `tv_brand`. Placeholders only, no wordmark; final artwork is the human's.
+- Verified on the TV emulator: onboarding shows the placeholder logo; Settings shows "Shields & privacy", "Shields global defaults", "About Couchside", no "Brave".

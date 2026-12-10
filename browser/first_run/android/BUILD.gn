@@ -26,6 +26,9 @@ android_library("java") {
 
 android_resources("java_resources") {
   sources = [
+    # TV fork: placeholder onboarding logos.
+    "//brave/tv/branding/android/res_onboarding/drawable/tv_brand.xml",
+    "//brave/tv/branding/android/res_onboarding/drawable/tv_splash.xml",
     "java/res/animator/ic_brave_splash_scale.xml",
     "java/res/drawable/ic_brave_brand.xml",
     "java/res/drawable/ic_brave_splash.xml",

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this file,
+     You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+<!-- TV fork placeholder brand mark for onboarding steps (same size as
+     ic_brave_brand). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="168dp"
+    android:height="52dp"
+    android:viewportWidth="168"
+    android:viewportHeight="52">
+  <path
+      android:pathData="M8,0h36a8,8 0,0 1,8 8v36a8,8 0,0 1,-8 8h-36a8,8 0,0 1,-8 -8v-36a8,8 0,0 1,8 -8z"
+      android:fillColor="#2B3A4A"/>
+  <group
+      android:scaleX="0.5"
+      android:scaleY="0.5"
+      android:translateX="-1"
+      android:translateY="-1">
+    <path
+        android:pathData="M34,38h40a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4zM38,42v24h32v-24zM44,74h20v3h-20z"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"/>
+  </group>
+</vector>

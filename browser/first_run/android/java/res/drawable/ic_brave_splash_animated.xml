@@ -4,8 +4,9 @@
      License, v. 2.0. If a copy of the MPL was not distributed with this file,
      You can obtain one at https://mozilla.org/MPL/2.0/.
 -->
+<!-- TV fork: placeholder logo (tv/branding). -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/ic_brave_splash">
+    android:drawable="@drawable/tv_splash">
     <target
         android:name="brave_logo"
         android:animation="@animator/ic_brave_splash_scale" />

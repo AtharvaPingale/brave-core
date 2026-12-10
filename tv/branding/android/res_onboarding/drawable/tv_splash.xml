@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this file,
+     You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+<!-- TV fork placeholder onboarding logo. The "brave_logo" group name is the
+     target of ic_brave_splash_animated's scale animation. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+  <group
+      android:name="brave_logo"
+      android:pivotX="144"
+      android:pivotY="144">
+    <path
+        android:pathData="M88,64h112a24,24 0,0 1,24 24v112a24,24 0,0 1,-24 24h-112a24,24 0,0 1,-24 -24v-112a24,24 0,0 1,24 -24z"
+        android:fillColor="#2B3A4A"/>
+    <group
+        android:scaleX="2"
+        android:scaleY="2"
+        android:translateX="36"
+        android:translateY="36">
+      <path
+          android:pathData="M34,38h40a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4zM38,42v24h32v-24zM44,74h20v3h-20z"
+          android:fillColor="#FFFFFF"
+          android:fillType="evenOdd"/>
+    </group>
+  </group>
+</vector>

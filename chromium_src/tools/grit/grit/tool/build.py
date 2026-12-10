@@ -219,3 +219,16 @@ def _EncodingForOutputType(_, original_method, output_type):
         return 'utf_8'
 
     return original_method(output_type)
+
+
+# TV fork: rename the product in every translated message (see
+# brave/tv/branding/rebrand_strings.py).
+import brave_chromium_utils
+
+with brave_chromium_utils.sys_path('//brave/tv/branding'):
+    from rebrand_strings import rebrand as _tv_rebrand
+
+
+@override_method(message.MessageNode)
+def Translate(self, original_method, lang, gender):
+    return _tv_rebrand(original_method(self, lang, gender))
