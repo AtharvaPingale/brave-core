@@ -224,8 +224,8 @@ export function getBuildArgs(config: Config) {
   }
 
   if (config.targetOS === 'android') {
-    // TV fork: application ID of Tenfoot.
-    const tvforkAppId = 'org.tenfoot.browser'
+    // TV fork: application ID of Couchside.
+    const tvforkAppId = 'org.couchside.browser'
     args.android_channel = config.channel
     if (!config.isReleaseBuild()) {
       args.android_channel = 'default'

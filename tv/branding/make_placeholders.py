@@ -20,8 +20,8 @@ DENSITIES = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
 LABEL = 'TV'
 
 CHANNELS = {
-    'res_tvfork_default': 'Tenfoot - Debug',
-    'res_tvfork': 'Tenfoot',
+    'res_tvfork_default': 'Couchside - Debug',
+    'res_tvfork': 'Couchside',
 }
 
 VECTOR = """<?xml version="1.0" encoding="utf-8"?>
@@ -106,7 +106,7 @@ def main():
         os.makedirs(os.path.join(OUT, base, 'values'), exist_ok=True)
         with open(os.path.join(OUT, base, 'values', 'channel_constants.xml'),
                   'w') as f:
-            f.write(CONSTANTS.format(name=name, base='Tenfoot'))
+            f.write(CONSTANTS.format(name=name, base='Couchside'))
 
 
 if __name__ == '__main__':

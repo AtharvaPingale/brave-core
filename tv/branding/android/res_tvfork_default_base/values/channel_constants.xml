@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- App name of the TV fork. -->
 <resources>
-    <string name="app_name" translatable="false">Tenfoot - Debug</string>
-    <string name="bookmark_widget_title" translatable="false">Tenfoot bookmarks</string>
-    <string name="search_widget_title" translatable="false">Tenfoot search</string>
-    <string name="quick_action_search_widget_title" translatable="false">Tenfoot quick action search</string>
+    <string name="app_name" translatable="false">Couchside - Debug</string>
+    <string name="bookmark_widget_title" translatable="false">Couchside bookmarks</string>
+    <string name="search_widget_title" translatable="false">Couchside search</string>
+    <string name="quick_action_search_widget_title" translatable="false">Couchside quick action search</string>
 </resources>
