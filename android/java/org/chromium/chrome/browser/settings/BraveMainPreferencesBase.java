@@ -417,9 +417,10 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
                 MainSettings.PREF_AUTOFILL_AND_PASSWORDS, ++passwordsAndAutofillSectionOrder);
 
         int supportSectionOrder = passwordsAndAutofillSectionOrder;
-        setPreferenceOrder(PREF_SUPPORT_SECTION, ++supportSectionOrder);
 
-        setPreferenceOrder(PREF_RATE_BRAVE, ++supportSectionOrder);
+        // TV fork: not on the Play Store, so no rating row.
+        removePreferenceIfPresent(PREF_RATE_BRAVE);
+        removePreferenceIfPresent(PREF_SUPPORT_SECTION);
 
         int aboutSectionOrder = supportSectionOrder;
         // This preference doesn't exist by default in Release mode

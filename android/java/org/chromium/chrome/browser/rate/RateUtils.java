@@ -126,6 +126,8 @@ public class RateUtils {
         ChromeSharedPreferences.getInstance().writeBoolean(PREF_LAST_SESSION_SHOWN, shown);
     }
 
+    private static final boolean TV_FORK_RATE_DIALOG_DISABLED = true;
+
     /**
      * Whether the rating prompt should be shown. All of the following must hold:
      *
@@ -143,7 +145,8 @@ public class RateUtils {
      * </ul>
      */
     public boolean shouldShowRateDialog(Context context) {
-        if (getPrefRateDontShowAgain()) {
+        // TV fork: never ask for a Play Store rating (not on Play).
+        if (TV_FORK_RATE_DIALOG_DISABLED || getPrefRateDontShowAgain()) {
             return false;
         }
         return isQaForceRateDialogEnabled() || (mainCriteria() && anyOneSubCriteria(context));

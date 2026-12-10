@@ -7,6 +7,7 @@
 
 namespace brave_origin::features {
 
-BASE_FEATURE(kBraveOrigin, base::FEATURE_ENABLED_BY_DEFAULT);
+// TV fork: no Brave Origin subscription.
+BASE_FEATURE(kBraveOrigin, base::FEATURE_DISABLED_BY_DEFAULT);
 
 }  // namespace brave_origin::features

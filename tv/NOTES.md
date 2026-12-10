@@ -142,3 +142,10 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Settings rows: Shields & privacy, Search engines, Homepage, Home screen widget, Privacy Report, Notifications, Site settings, Downloads, Brave Origin, Default browser, Tabs and tab groups, Media, Appearance, New Tab Page, Accessibility, Languages, Autofill and passwords, Rate Brave, Developer options, About Brave. No Sync, Rewards, Wallet, VPN, Leo or News.
 - Still visible: "Brave Origin" (Brave's paid subscription) and "Rate Brave" (Play Store link). Strings still say "Brave".
 - Name check: a search for "couchside" shows getcouchside.com, an existing IPTV player app for TVs.
+
+## Phase 1: Brave Origin and Rate Brave removed (2026-12-10, human decision)
+
+- Brave Origin (Brave's paid subscription): `brave_origin::features::kBraveOrigin` defaults to disabled (`components/brave_origin/features.cc`). This hides the Settings row and turns off the other Origin entry points (subscription checks, deep links, renderer subscription observer). The fork's fixed policies don't depend on it: the policy providers add them whether or not Origin is purchased.
+- Rate Brave: `RateUtils.shouldShowRateDialog()` always returns false, so the automatic prompt never shows. `BraveMainPreferencesBase` removes the "Rate Brave" row and its now-empty "Support" header. It was already left out of settings search.
+- Brave's own code; not in `tv-patches.md`.
+- Verified on the TV emulator: Settings has no Brave Origin or Rate Brave row.
