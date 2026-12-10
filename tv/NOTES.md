@@ -94,3 +94,12 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Verified on the TV emulator (fresh data): `brave://policy` lists the 7 profile policies (source Brave, status OK). Browser-level ones aren't listed there on Android, because the page shows the profile's policy service. They do apply: onboarding skips the Web Discovery and analytics steps (`WelcomeOnboardingActivity` checks `isManagedPreference(P3A_ENABLED)`), and the toolbar's Rewards button is gone.
 - Brave's provider unit tests (`EmptyPolicyBundle`) now expect exactly the TV policies. New tests: `tv/policy/tv_policies_unittest.cc` (in `brave_components_unittests`). Not run yet: C++ unit tests need a test APK on a device.
 - Not covered by any policy: Sync (Chromium's `SyncDisabled` isn't supported on Android), sponsored new-tab images, referral pings, update checks. These need separate changes.
+
+## Phase 1: default search engine (2026-12-09)
+
+- DuckDuckGo is the default for normal and private tabs. `GetDefaultEngine()` (`chromium_src/components/regional_capabilities/regional_capabilities_utils.cc`) returns the DuckDuckGo variant from the country's list (`_DE` for Germany, `_AU_NZ_IE` for AU/NZ/IE). Private tabs use `GetFallbackSearch()` instead of the hard-coded Brave Search engine (`browser/search_engines/search_engine_provider_util.cc`).
+- KR's engine list has no DuckDuckGo, so it keeps Brave's default (Naver).
+- Verified on the TV emulator (fresh data): an address-bar search goes to `duckduckgo.com/?q=...&t=brave`.
+- Open: `t=brave` is Brave's DuckDuckGo partner code (from the prepopulated engine data). Ask the human whether to remove it.
+- Note: "TVforK" is an existing IPTV product (tvfork.com). The placeholder name must not ship.
+- Brave tests that assume Brave Search as default: `brave_template_url_prepopulate_data_unittest.cc` (updated). Not yet checked: `browser/search_engines/search_engine_provider_service_browsertest.cc` (desktop browser tests).

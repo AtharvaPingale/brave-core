@@ -743,6 +743,23 @@ GetPrepopulatedEngines(CountryId country_id,
 TemplateURLPrepopulateData::BravePrepopulatedEngineID GetDefaultEngine(
     CountryId country_id,
     PrefService& prefs) {
+  // TV fork: DuckDuckGo is the default, using the regional variant from the
+  // country's engine list. A country whose list has no DuckDuckGo keeps
+  // Brave's default.
+  for (const auto& engine :
+       GetBravePrepopulatedEnginesForCountryID(country_id)) {
+    switch (engine->id) {
+      case TemplateURLPrepopulateData::PREPOPULATED_ENGINE_ID_DUCKDUCKGO:
+      case TemplateURLPrepopulateData::PREPOPULATED_ENGINE_ID_DUCKDUCKGO_DE:
+      case TemplateURLPrepopulateData::
+          PREPOPULATED_ENGINE_ID_DUCKDUCKGO_AU_NZ_IE:
+        return static_cast<
+            TemplateURLPrepopulateData::BravePrepopulatedEngineID>(engine->id);
+      default:
+        break;
+    }
+  }
+
   int version = TemplateURLPrepopulateData::kBraveCurrentDataVersion;
   if (prefs.HasPrefPath(::prefs::kBraveDefaultSearchVersion)) {
     version = prefs.GetInteger(::prefs::kBraveDefaultSearchVersion);
