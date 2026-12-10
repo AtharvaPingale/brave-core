@@ -62,7 +62,7 @@ Working notes for the TV-mode fork. See PLAN.md in the project root for the plan
 - Debug `arm`: `src/out/android_Debug_arm`, APK `apks/BraveMonoarm.apk` (548 MB). Same command with `--target_arch=arm`. Built 2026-12-09 (35 min, reusing an interrupted attempt).
 - Debug `arm64`: `src/out/android_Debug_arm64`, APK `apks/BraveMonoarm64.apk` (782 MB). Same command with `--target_arch=arm64`. Built 2026-12-09 in 1 h 44 min. Serves the phone and 64-bit Fire TVs.
 - Disk after the three Debug out dirs: 274 GB used, 682 GB free.
-- Unit tests: suite `brave_junit_tests` (Robolectric, `brave/android/junit/BUILD.gn`), binary `out/<dir>/bin/run_brave_junit_tests`. Run with `pnpm run test brave_junit_tests Debug --target_os=android --target_arch=x86` (see `brave/docs/running_test_suites.md`; `--filter=...` selects tests).
+- Unit tests: suite `brave_junit_tests` (Robolectric, `brave/android/junit/BUILD.gn`), binary `out/<dir>/bin/run_brave_junit_tests`. Run with `pnpm run test brave_junit_tests Debug --target_os=android --target_arch=x86` (see `brave/docs/running_test_suites.md`; `--filter=...` selects tests). Verified 2026-12-09: builds and passes all 1167 tests on stock v1.100.62 (about 15 min including the build).
 - After a build, Android static analysis (lint and others) keeps running in the background. Wait for it with `python3 build/android/fast_local_dev_server.py --wait-for-idle` before starting another build.
 - **Always `export TMPDIR=~/brave-tv/tmp` before building.** `/tmp` is a 12 GB RAM tmpfs, and siso's logs filled it, killing the first `arm` build (2026-12-09).
 - Extra GN args: `--gn key:value`. Ninja options: `--ninja key:value`.
